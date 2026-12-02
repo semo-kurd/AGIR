@@ -1745,3 +1745,5 @@ body { background: #080c0a; }
 .ai-search { width:100%; padding:10px; border-radius:8px; border:1px solid #64776b; background:#14221d; color:white; }
 .ai-transcript { max-height:240px; overflow:auto; margin-top:10px; }
 .ai-transcript strong { color:#bde77d; display:inline-block; }
+.ai-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:10px 0; }
+.ai-panel textarea { min-height:75px; display:block; margin:10px 0; resize:vertical; }
