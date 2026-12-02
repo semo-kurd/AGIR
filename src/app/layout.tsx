@@ -15,6 +15,9 @@ export const metadata: Metadata = {
   description:
     "حمّل الفيديوهات العامة من يوتيوب وإنستغرام وفيسبوك وتيك توك، أو استخرج الصوت بصيغة MP3.",
   applicationName: BRAND.name,
+  manifest: "/manifest.webmanifest",
+  icons: { icon: "/brand/icon-192.png", apple: "/brand/icon-192.png" },
+  appleWebApp: { capable: true, title: "نَزّل" },
   keywords: [
     "تحميل فيديو",
     "يوتيوب",
