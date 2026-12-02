@@ -162,10 +162,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
   border: 1px solid rgba(199, 243, 107, 0.17);
   border-radius: 6px;
   padding: 3px 6px;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 800;
-  letter-spacing: 1px;
-  direction: ltr;
+  letter-spacing: 0;
+  direction: rtl;
 }
 
 .nav-links {
@@ -1390,7 +1390,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
   border-color: var(--accent);
 }
 
-.footer-credit .fingerprint {
+.footer-credit .version-tag {
   color: #57615a;
   font-family: Arial, sans-serif;
   font-size: 9px;

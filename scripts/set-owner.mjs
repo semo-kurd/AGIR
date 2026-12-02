@@ -72,4 +72,3 @@ edit("README.md", (text) =>
 );
 
 console.log(`\nتم ضبط الهوية على: ${name} (@${handle})`);
-console.log("تحقّق بـ: npm run verify:brand");

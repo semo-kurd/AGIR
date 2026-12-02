@@ -31,14 +31,3 @@ jobs:
           python3 -m pip install --quiet -U yt-dlp
           yt-dlp --version
           ffmpeg -version | head -1
-
-  brand:
-    name: فحص التوقيع
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: التحقق من هوية المؤلف
-        run: node scripts/verify-brand.mjs

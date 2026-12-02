@@ -35,7 +35,6 @@ export const metadata: Metadata = {
   },
   other: {
     author: BRAND.owner,
-    "project-fingerprint": BRAND.fingerprint,
     "source-repository": BRAND.repo,
   },
 };

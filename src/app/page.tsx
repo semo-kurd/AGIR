@@ -80,10 +80,10 @@ const platformMeta = {
 
 const qualityNames: Record<string, { title: string; subtitle: string }> = {
   best: { title: "أفضل جودة", subtitle: "أعلى دقة متاحة" },
-  "2160": { title: "4K Ultra HD", subtitle: "2160p" },
-  "1440": { title: "2K QHD", subtitle: "1440p" },
-  "1080": { title: "Full HD", subtitle: "1080p" },
-  "720": { title: "HD", subtitle: "720p" },
+  "2160": { title: "4K فائقة الدقة", subtitle: "2160p" },
+  "1440": { title: "2K عالية الدقة", subtitle: "1440p" },
+  "1080": { title: "دقة كاملة", subtitle: "1080p" },
+  "720": { title: "دقة عالية", subtitle: "720p" },
   "480": { title: "جودة متوسطة", subtitle: "480p" },
   "360": { title: "جودة خفيفة", subtitle: "360p" },
   "240": { title: "حجم صغير", subtitle: "240p" },
@@ -162,9 +162,9 @@ export default function Home() {
   const timerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    // توقيع المصدر: يظهر في وحدة تحكم المتصفح لمن يحاول نسب المشروع لنفسه
+    // سطر تعريف يظهر في وحدة تحكم المتصفح
     console.log(
-      `%c${BRAND.name} ${BRAND.version}%c\nصُنع بواسطة ${BRAND.owner} · ${BRAND.repo}\nبصمة الإصدار: ${BRAND.fingerprint}`,
+      `%c${BRAND.name} ${BRAND.version}%c\nصُنع بواسطة ${BRAND.owner} · ${BRAND.repo}`,
       "color:#c7f36b;font-weight:800;font-size:14px",
       "color:#98a29a;font-size:11px",
     );
@@ -259,7 +259,7 @@ export default function Home() {
         .replace(/[\\/:*?"<>|]+/g, " ")
         .replace(/\s+/g, " ")
         .trim()
-        .slice(0, 90) || "video";
+        .slice(0, 90) || "فيديو";
     const anchor = document.createElement("a");
     anchor.href = `/api/jobs/${jobId}/file`;
     anchor.download = `${safeTitle}.${selected === "audio" ? "mp3" : "mp4"}`;
@@ -395,7 +395,7 @@ export default function Home() {
           <a className="brand" href="#" aria-label={`${BRAND.name} — الصفحة الرئيسية`}>
             <span className="brand-mark"><Download size={23} strokeWidth={2.5} /></span>
             <span className="brand-word">نَزّل</span>
-            <span className="pro-badge">PRO</span>
+            <span className="pro-badge">احترافي</span>
           </a>
           <nav className="nav-links" aria-label="التنقل الرئيسي">
             <a href="#features">المميزات</a>
@@ -710,7 +710,7 @@ export default function Home() {
                 صُنع بواسطة {BRAND.owner} (@{BRAND.handle})
               </a>
               <a href={BRAND.repo} target="_blank" rel="noopener noreferrer"><GitBranch size={12} /> المصدر على GitHub</a>
-              <span className="fingerprint" dir="ltr">v{BRAND.version} · {BRAND.fingerprint}</span>
+              <span className="version-tag" dir="ltr">v{BRAND.version}</span>
             </div>
           </div>
           <div className="footer-bottom">

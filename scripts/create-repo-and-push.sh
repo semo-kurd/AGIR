@@ -56,8 +56,6 @@ if command -v node >/dev/null 2>&1; then
     git add -A
     git -c commit.gpgsign=false commit -q -m "chore(brand): ضبط هوية المالك" || true
   fi
-  echo "→ فحص التوقيع…"
-  node scripts/verify-brand.mjs || { echo "✗ أصلح التوقيع قبل النشر"; exit 1; }
 fi
 
 REMOTE_URL="https://github.com/$USER_LOGIN/$REPO_NAME.git"

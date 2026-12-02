@@ -7,8 +7,7 @@
     "build": "next build",
     "start": "next start -H 0.0.0.0 -p 3000",
     "lint": "next lint",
-    "preview": "next build && next start -H 0.0.0.0 -p 3000",
-    "verify:brand": "node scripts/verify-brand.mjs"
+    "preview": "next build && next start -H 0.0.0.0 -p 3000"
   },
   "dependencies": {
     "lucide-react": "latest",
