@@ -1509,7 +1509,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
 
 @media (max-width: 420px) {
   .pro-badge { display: none; }
-  .safe-pill { border: 0; background: transparent; padding-left: 0; }
+  .safe-pill { border: 0; background: transparent; padding: 0; }
+  .safe-pill > span:last-child { display: none; }
+  .lang-switch { padding: 6px 9px; font-size: 11px; }
   .hero h1 { font-size: 39px; }
   .hero-description { font-size: 14px; }
   .platform-chip span { display: none; }
@@ -1530,4 +1532,57 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ---- language switch ---- */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #bdc5be;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.025);
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.lang-switch:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* ---- English (LTR) adjustments ---- */
+[dir="ltr"] .pro-badge { direction: ltr; letter-spacing: 0.5px; }
+[dir="ltr"] .nav-links { margin-right: 0; margin-left: 70px; }
+[dir="ltr"] .downloader-card { text-align: left; }
+[dir="ltr"] .url-input-wrap .input-icon { right: auto; left: 16px; }
+[dir="ltr"] .clear-input { left: auto; right: 11px; }
+[dir="ltr"] .ready-badge { right: auto; left: 15px; }
+[dir="ltr"] .duration-badge { left: auto; right: 14px; }
+[dir="ltr"] .quality-option { text-align: left; }
+[dir="ltr"] .quality-copy small { text-align: left; }
+[dir="ltr"] .download-button > svg:last-child { margin-right: 4px; margin-left: auto; }
+[dir="ltr"] .download-button > svg:first-child { margin-right: 0; margin-left: 4px; }
+[dir="ltr"] .compat-track > span { right: auto; left: 2px; }
+[dir="ltr"] .compat-toggle input:checked + .compat-track > span { transform: translateX(15px); }
+[dir="ltr"] .compact-heading { text-align: left; }
+[dir="ltr"] .history-item { text-align: left; }
+[dir="ltr"] .faq-list details p { padding-left: 0; padding-right: 35px; }
+[dir="ltr"] .faq-list details[open] summary svg { transform: rotate(90deg); }
+[dir="ltr"] .toast { right: auto; left: 24px; }
+[dir="ltr"] .toast button { margin-right: 0; margin-left: 4px; }
+
+@media (max-width: 700px) {
+  [dir="ltr"] .toast { right: auto; left: 14px; }
 }

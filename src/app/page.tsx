@@ -7,6 +7,7 @@ import {
   Check,
   CheckCircle2,
   ChevronLeft,
+  ChevronRight,
   ClipboardPaste,
   Clock3,
   Download,
@@ -14,6 +15,7 @@ import {
   FileVideo,
   Gauge,
   GitBranch,
+  Globe,
   History,
   Link2,
   LoaderCircle,
@@ -30,8 +32,9 @@ import {
 } from "lucide-react";
 import { FacebookIcon, InstagramIcon, YoutubeIcon } from "@/components/platform-icons";
 import { BRAND } from "@/lib/brand";
+import { dictionaries, errorMessage, type Lang, type PlatformKey } from "@/lib/i18n";
 
-type Platform = "youtube" | "instagram" | "facebook" | "tiktok" | "other";
+type Platform = PlatformKey;
 
 type VideoInfo = {
   id: string;
@@ -58,6 +61,7 @@ type JobView = {
   fileName: string | null;
   fileSize: number | null;
   error: string | null;
+  errorCode?: string | null;
 };
 
 type HistoryItem = {
@@ -70,35 +74,34 @@ type HistoryItem = {
   date: number;
 };
 
+/** خطأ قادم من الـ API: نحتفظ بالرمز لنعرضه بلغة المستخدم الحالية. */
+type UiError = { code?: string | null; text?: string | null };
+
+class ApiError extends Error {
+  code?: string | null;
+  constructor(message: string, code?: string | null) {
+    super(message);
+    this.name = "ApiError";
+    this.code = code;
+  }
+}
+
 const platformMeta = {
-  youtube: { name: "يوتيوب", icon: YoutubeIcon, color: "#ff5252" },
-  instagram: { name: "إنستغرام", icon: InstagramIcon, color: "#f472b6" },
-  facebook: { name: "فيسبوك", icon: FacebookIcon, color: "#60a5fa" },
-  tiktok: { name: "تيك توك", icon: Music2, color: "#5eead4" },
-  other: { name: "منصة أخرى", icon: Link2, color: "#c7f36b" },
+  youtube: { icon: YoutubeIcon, color: "#ff5252" },
+  instagram: { icon: InstagramIcon, color: "#f472b6" },
+  facebook: { icon: FacebookIcon, color: "#60a5fa" },
+  tiktok: { icon: Music2, color: "#5eead4" },
+  other: { icon: Link2, color: "#c7f36b" },
 };
 
-const qualityNames: Record<string, { title: string; subtitle: string }> = {
-  best: { title: "أفضل جودة", subtitle: "أعلى دقة متاحة" },
-  "2160": { title: "4K فائقة الدقة", subtitle: "2160p" },
-  "1440": { title: "2K عالية الدقة", subtitle: "1440p" },
-  "1080": { title: "دقة كاملة", subtitle: "1080p" },
-  "720": { title: "دقة عالية", subtitle: "720p" },
-  "480": { title: "جودة متوسطة", subtitle: "480p" },
-  "360": { title: "جودة خفيفة", subtitle: "360p" },
-  "240": { title: "حجم صغير", subtitle: "240p" },
-  audio: { title: "صوت MP3", subtitle: "استخراج الصوت فقط" },
-};
-
-const stageLabels: Record<JobView["stage"], string> = {
-  queued: "في قائمة الانتظار…",
-  preparing: "جارٍ قراءة الرابط وتحديد الجودة…",
-  downloading: "جارٍ تنزيل البيانات",
-  merging: "جارٍ دمج الصوت مع الصورة",
-  converting: "جارٍ التحويل للصيغة النهائية",
-  finalizing: "لمسات أخيرة على الملف",
-  done: "اكتمل التحميل",
-};
+const featureIcons = [
+  { icon: FileVideo, tone: "green" },
+  { icon: AudioLines, tone: "purple" },
+  { icon: Gauge, tone: "blue" },
+  { icon: LockKeyhole, tone: "green" },
+  { icon: Sparkles, tone: "purple" },
+  { icon: ShieldCheck, tone: "blue" },
+];
 
 function formatDuration(seconds: number | null) {
   if (!seconds || seconds < 0) return null;
@@ -110,14 +113,13 @@ function formatDuration(seconds: number | null) {
     : `${m}:${String(s).padStart(2, "0")}`;
 }
 
-function compactNumber(value: number | null) {
+function compactNumber(value: number | null, locale: string) {
   if (value === null) return null;
-  return new Intl.NumberFormat("ar", { notation: "compact", maximumFractionDigits: 1 }).format(value);
+  return new Intl.NumberFormat(locale, { notation: "compact", maximumFractionDigits: 1 }).format(value);
 }
 
-function formatBytes(bytes: number | null) {
+function formatBytes(bytes: number | null, units: string[]) {
   if (!bytes) return null;
-  const units = ["بايت", "كيلوبايت", "ميغابايت", "غيغابايت"];
   let value = bytes;
   let unit = 0;
   while (value >= 1024 && unit < units.length - 1) {
@@ -145,30 +147,47 @@ function detectPlatform(value: string): Platform | null {
 }
 
 export default function Home() {
+  const [lang, setLang] = useState<Lang>("ar");
   const [url, setUrl] = useState("");
   const [loading, setLoading] = useState(false);
   const [info, setInfo] = useState<VideoInfo | null>(null);
   const [quality, setQuality] = useState("best");
   const [compat, setCompat] = useState(false);
-  const [error, setError] = useState("");
-  const [toast, setToast] = useState("");
+  const [error, setError] = useState<UiError | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
   const [thumbnailError, setThumbnailError] = useState(false);
   const [history, setHistory] = useState<HistoryItem[]>([]);
   const [job, setJob] = useState<JobView | null>(null);
-  const [jobError, setJobError] = useState("");
+  const [jobError, setJobError] = useState<UiError | null>(null);
   const [lastQuality, setLastQuality] = useState("best");
   const resultRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const timerRef = useRef<number | null>(null);
 
+  const t = dictionaries[lang];
+  const Chevron = t.dir === "rtl" ? ChevronLeft : ChevronRight;
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("nazzil-lang");
+      if (saved === "ar" || saved === "en") setLang(saved);
+    } catch {}
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = t.lang;
+    document.documentElement.dir = t.dir;
+    document.title = t.title;
+  }, [t]);
+
   useEffect(() => {
     // سطر تعريف يظهر في وحدة تحكم المتصفح
     console.log(
-      `%c${BRAND.name} ${BRAND.version}%c\nصُنع بواسطة ${BRAND.owner} · ${BRAND.repo}`,
+      `%c${t.brandWord} ${BRAND.version}%c\n${t.madeByWord} ${BRAND.owner} · ${BRAND.repo}`,
       "color:#c7f36b;font-weight:800;font-size:14px",
       "color:#98a29a;font-size:11px",
     );
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     try {
@@ -179,7 +198,7 @@ export default function Home() {
 
   useEffect(() => {
     if (!toast) return;
-    const timer = setTimeout(() => setToast(""), 5000);
+    const timer = setTimeout(() => setToast(null), 5000);
     return () => clearTimeout(timer);
   }, [toast]);
 
@@ -194,24 +213,32 @@ export default function Home() {
   const qualityOptions = useMemo(() => ["best", ...(info?.qualities || []).map(String), "audio"], [info]);
   const busy = job?.status === "queued" || job?.status === "running";
 
+  function toggleLang() {
+    const next: Lang = lang === "ar" ? "en" : "ar";
+    setLang(next);
+    try {
+      localStorage.setItem("nazzil-lang", next);
+    } catch {}
+  }
+
   async function fetchInfo(event?: FormEvent) {
     event?.preventDefault();
     const cleanUrl = url.trim();
     if (!cleanUrl) {
-      setError("الصق رابط الفيديو أولًا.");
+      setError({ code: "EMPTY_URL" });
       inputRef.current?.focus();
       return;
     }
     if (!detectPlatform(cleanUrl)) {
-      setError("الرابط غير مدعوم. الصق رابطًا من يوتيوب أو إنستغرام أو فيسبوك أو تيك توك أو منصة مدعومة أخرى.");
+      setError({ code: "UNSUPPORTED_URL" });
       return;
     }
 
     setLoading(true);
-    setError("");
+    setError(null);
     setInfo(null);
     setJob(null);
-    setJobError("");
+    setJobError(null);
     setThumbnailError(false);
     setQuality("best");
 
@@ -222,11 +249,12 @@ export default function Home() {
         body: JSON.stringify({ url: cleanUrl }),
       });
       const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "تعذر جلب معلومات الفيديو.");
+      if (!response.ok) throw new ApiError(data.error || t.errors.INFO_FAILED, data.errorCode);
       setInfo(data);
       setTimeout(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }), 100);
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : "حدث خطأ غير متوقع. حاول مجددًا.");
+      if (caught instanceof ApiError) setError({ code: caught.code, text: caught.message });
+      else setError({ code: "NETWORK" });
     } finally {
       setLoading(false);
     }
@@ -235,12 +263,12 @@ export default function Home() {
   async function pasteLink() {
     try {
       const text = await navigator.clipboard.readText();
-      if (!text.trim()) return setToast("الحافظة فارغة حاليًا.");
+      if (!text.trim()) return setToast("CLIPBOARD_EMPTY");
       setUrl(text.trim());
-      setError("");
+      setError(null);
       inputRef.current?.focus();
     } catch {
-      setToast("تعذر قراءة الحافظة. الصق الرابط يدويًا.");
+      setToast("CLIPBOARD_FAILED");
       inputRef.current?.focus();
     }
   }
@@ -259,7 +287,7 @@ export default function Home() {
         .replace(/[\\/:*?"<>|]+/g, " ")
         .replace(/\s+/g, " ")
         .trim()
-        .slice(0, 90) || "فيديو";
+        .slice(0, 90) || t.defaultFileName;
     const anchor = document.createElement("a");
     anchor.href = `/api/jobs/${jobId}/file`;
     anchor.download = `${safeTitle}.${selected === "audio" ? "mp3" : "mp4"}`;
@@ -281,7 +309,7 @@ export default function Home() {
     try {
       const response = await fetch(`/api/jobs/${jobId}`, { cache: "no-store" });
       if (!response.ok) {
-        setJobError("انتهت جلسة التحميل. أعد المحاولة من جديد.");
+        setJobError({ code: "SESSION_EXPIRED" });
         return;
       }
       const data: JobView = await response.json();
@@ -289,15 +317,17 @@ export default function Home() {
 
       if (data.status === "ready") {
         triggerFileDownload(jobId, title, selected);
-        setToast("الملف جاهز وبدأ التحميل إلى جهازك.");
+        setToast("FILE_READY");
         return;
       }
       if (data.status === "error") {
-        setJobError(data.error || "تعذر إتمام التحميل. جرّب جودة أخرى أو أعد المحاولة.");
+        setJobError(
+          data.errorCode || data.error ? { code: data.errorCode, text: data.error } : { code: "DOWNLOAD_FAILED" },
+        );
         return;
       }
       if (data.status === "canceled") {
-        setToast("تم إلغاء التحميل.");
+        setToast("CANCELED");
         return;
       }
       timerRef.current = window.setTimeout(() => void pollJob(jobId, title, selected), 900);
@@ -310,7 +340,7 @@ export default function Home() {
     if (!info) return;
     const title = info.title;
     setLastQuality(selected);
-    setJobError("");
+    setJobError(null);
     setJob({
       id: "pending",
       status: "queued",
@@ -323,6 +353,7 @@ export default function Home() {
       fileName: null,
       fileSize: null,
       error: null,
+      errorCode: null,
     });
 
     saveHistory({
@@ -342,12 +373,13 @@ export default function Home() {
         body: JSON.stringify({ url: url.trim(), quality: selected, compat }),
       });
       const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "تعذر بدء التحميل.");
+      if (!response.ok) throw new ApiError(data.error || t.errors.START_FAILED, data.errorCode);
       setJob(data);
       void pollJob(data.id, title, selected);
     } catch (caught) {
       setJob(null);
-      setJobError(caught instanceof Error ? caught.message : "تعذر بدء التحميل.");
+      if (caught instanceof ApiError) setJobError({ code: caught.code, text: caught.message });
+      else setJobError({ code: "NETWORK" });
     }
   }
 
@@ -359,12 +391,12 @@ export default function Home() {
       const data = await response.json();
       if (response.ok) setJob(data);
     } catch {}
-    setToast("تم إلغاء التحميل.");
+    setToast("CANCELED");
   }
 
   function retryDownload() {
     setJob(null);
-    setJobError("");
+    setJobError(null);
     void startDownload(lastQuality);
   }
 
@@ -372,7 +404,7 @@ export default function Home() {
     setUrl(item.url);
     setInfo(null);
     setJob(null);
-    setError("");
+    setError(null);
     window.scrollTo({ top: 0, behavior: "smooth" });
     setTimeout(() => inputRef.current?.focus(), 400);
   }
@@ -382,7 +414,7 @@ export default function Home() {
     try {
       localStorage.removeItem("nazzil-history-v1");
     } catch {}
-    setToast("تم مسح سجل التحميلات من هذا الجهاز.");
+    setToast("HISTORY_CLEARED");
   }
 
   return (
@@ -392,30 +424,43 @@ export default function Home() {
 
       <header className="header">
         <div className="container header-inner">
-          <a className="brand" href="#" aria-label={`${BRAND.name} — الصفحة الرئيسية`}>
+          <a className="brand" href="#" aria-label={t.homeAria}>
             <span className="brand-mark"><Download size={23} strokeWidth={2.5} /></span>
-            <span className="brand-word">نَزّل</span>
-            <span className="pro-badge">احترافي</span>
+            <span className="brand-word">{t.brandWord}</span>
+            <span className="pro-badge">{t.proBadge}</span>
           </a>
-          <nav className="nav-links" aria-label="التنقل الرئيسي">
-            <a href="#features">المميزات</a>
-            <a href="#how">طريقة الاستخدام</a>
-            <a href="#faq">الأسئلة الشائعة</a>
+          <nav className="nav-links" aria-label={t.navAria}>
+            <a href="#features">{t.navFeatures}</a>
+            <a href="#how">{t.navHow}</a>
+            <a href="#faq">{t.navFaq}</a>
           </nav>
-          <div className="safe-pill"><span className="status-dot" /> يعمل الآن</div>
+          <div className="header-actions">
+            <div className="safe-pill"><span className="status-dot" /><span>{t.live}</span></div>
+            <button
+              type="button"
+              className="lang-switch"
+              onClick={toggleLang}
+              aria-label={t.switchAria}
+              lang={lang === "ar" ? "en" : "ar"}
+              dir={lang === "ar" ? "ltr" : "rtl"}
+            >
+              <Globe size={14} />
+              <span>{t.switchLabel}</span>
+            </button>
+          </div>
         </div>
       </header>
 
       <main>
         <section className="hero container">
-          <div className="hero-badge"><Sparkles size={15} /> سريع، بسيط، وبجودة أصلية</div>
-          <h1>الفيديو اللي تحبه،<br /><span>محفوظ عندك.</span></h1>
+          <div className="hero-badge"><Sparkles size={15} /> {t.heroBadge}</div>
+          <h1>{t.heroTitle1}<br /><span>{t.heroTitle2}</span></h1>
           <p className="hero-description">
-            حمّل الفيديوهات العامة من منصاتك المفضلة بجودات متعددة،
-            <br className="desktop-break" /> أو استخرج الصوت MP3 — بدون برامج أو تسجيل حساب.
+            {t.heroDesc1}
+            <br className="desktop-break" /> {t.heroDesc2}
           </p>
 
-          <div className="platforms" aria-label="المنصات المدعومة">
+          <div className="platforms" aria-label={t.platformsAria}>
             {(Object.keys(platformMeta) as Platform[])
               .filter((key) => key !== "other")
               .map((key) => {
@@ -424,16 +469,16 @@ export default function Home() {
                 return (
                   <div className={`platform-chip ${detected === key ? "active" : ""}`} key={key}>
                     <Icon size={19} style={{ color: item.color }} />
-                    <span>{item.name}</span>
+                    <span>{t.platforms[key]}</span>
                   </div>
                 );
               })}
-            <div className="platform-chip more-chip"><Zap size={17} /> <span>+ منصات أخرى</span></div>
+            <div className="platform-chip more-chip"><Zap size={17} /> <span>{t.morePlatforms}</span></div>
           </div>
 
           <div className="downloader-card">
             <form onSubmit={fetchInfo}>
-              <label htmlFor="video-url">رابط الفيديو</label>
+              <label htmlFor="video-url">{t.urlLabel}</label>
               <div className={`url-form ${error ? "has-error" : ""}`}>
                 <div className="url-input-wrap">
                   <PlatformIcon size={21} className="input-icon" />
@@ -446,7 +491,7 @@ export default function Home() {
                     value={url}
                     onChange={(event) => {
                       setUrl(event.target.value);
-                      if (error) setError("");
+                      if (error) setError(null);
                     }}
                     placeholder="https://www.youtube.com/watch?v=..."
                     autoComplete="off"
@@ -454,17 +499,17 @@ export default function Home() {
                     aria-describedby={error ? "url-error" : undefined}
                   />
                   {url && (
-                    <button className="clear-input" type="button" onClick={() => { setUrl(""); setError(""); inputRef.current?.focus(); }} aria-label="مسح الرابط">
+                    <button className="clear-input" type="button" onClick={() => { setUrl(""); setError(null); inputRef.current?.focus(); }} aria-label={t.clearAria}>
                       <X size={17} />
                     </button>
                   )}
                 </div>
                 <button className="paste-button" type="button" onClick={pasteLink}>
-                  <ClipboardPaste size={18} /> <span>لصق</span>
+                  <ClipboardPaste size={18} /> <span>{t.paste}</span>
                 </button>
                 <button className="fetch-button" type="submit" disabled={loading}>
                   {loading ? <LoaderCircle className="spin" size={20} /> : <Download size={20} />}
-                  <span>{loading ? "جارٍ الجلب…" : "جلب الفيديو"}</span>
+                  <span>{loading ? t.fetching : t.fetch}</span>
                 </button>
               </div>
             </form>
@@ -472,21 +517,21 @@ export default function Home() {
             {error && (
               <div className="error-box" id="url-error" role="alert">
                 <AlertCircle size={19} />
-                <span>{error}</span>
+                <span>{errorMessage(t, error)}</span>
               </div>
             )}
 
             <div className="privacy-line">
               <ShieldCheck size={15} />
-              <span>لا نحتفظ بالفيديوهات أو بروابطك بعد اكتمال التحميل</span>
+              <span>{t.privacy1}</span>
               <span className="line-separator" />
-              <span>المحتوى العام فقط</span>
+              <span>{t.privacy2}</span>
             </div>
           </div>
         </section>
 
         {loading && (
-          <section className="container result-section" aria-label="جارٍ تحميل المعلومات">
+          <section className="container result-section" aria-label={t.loadingAria}>
             <div className="result-card skeleton-card">
               <div className="skeleton skeleton-thumbnail" />
               <div className="skeleton-content">
@@ -510,7 +555,7 @@ export default function Home() {
                   <div className="thumbnail-fallback"><FileVideo size={48} /></div>
                 )}
                 <div className="thumbnail-gradient" />
-                <span className="ready-badge"><CheckCircle2 size={14} /> جاهز للتحميل</span>
+                <span className="ready-badge"><CheckCircle2 size={14} /> {t.readyBadge}</span>
                 {formatDuration(info.duration) && <span className="duration-badge">{formatDuration(info.duration)}</span>}
                 <span className="play-mark"><Play size={23} fill="currentColor" /></span>
               </div>
@@ -520,24 +565,24 @@ export default function Home() {
                   {(() => {
                     const meta = platformMeta[info.platform] || platformMeta.other;
                     const Icon = meta.icon;
-                    return <><Icon size={16} style={{ color: meta.color }} /> {meta.name}</>;
+                    return <><Icon size={16} style={{ color: meta.color }} /> {t.platforms[info.platform] || t.platforms.other}</>;
                   })()}
                 </div>
                 <h2>{info.title}</h2>
                 <div className="video-meta">
                   {info.uploader && <span className="uploader">{info.uploader}</span>}
-                  {info.viewCount !== null && <span><Eye size={15} /> {compactNumber(info.viewCount)}</span>}
-                  {info.likeCount !== null && <span><ThumbsUp size={14} /> {compactNumber(info.likeCount)}</span>}
+                  {info.viewCount !== null && <span><Eye size={15} /> {compactNumber(info.viewCount, t.locale)}</span>}
+                  {info.likeCount !== null && <span><ThumbsUp size={14} /> {compactNumber(info.likeCount, t.locale)}</span>}
                   {info.duration && <span><Clock3 size={14} /> {formatDuration(info.duration)}</span>}
                 </div>
 
                 <div className="quality-heading">
-                  <strong>اختر الصيغة والجودة</strong>
-                  <span>MP4 فيديو · MP3 صوت</span>
+                  <strong>{t.chooseHeading}</strong>
+                  <span>{t.chooseSub}</span>
                 </div>
                 <div className="quality-grid">
                   {qualityOptions.map((value) => {
-                    const item = qualityNames[value] || { title: `${value}p`, subtitle: "فيديو MP4" };
+                    const item = t.quality[value] || { title: `${value}p`, subtitle: t.qualityFallbackSub };
                     const selected = quality === value;
                     return (
                       <button
@@ -566,8 +611,8 @@ export default function Home() {
                     />
                     <span className="compat-track"><span /></span>
                     <span className="compat-copy">
-                      <strong>توافق أقصى <span className="ltr-inline">H.264</span></strong>
-                      <small>حوّل الفيديو لصيغة تعمل على كل الأجهزة — أبطأ قليلًا وحجم أكبر</small>
+                      <strong>{t.compatTitle} <span className="ltr-inline">H.264</span></strong>
+                      <small>{t.compatDesc}</small>
                     </span>
                   </label>
                 )}
@@ -575,8 +620,8 @@ export default function Home() {
                 {!job && (
                   <button className="download-button" type="button" onClick={() => startDownload()} disabled={busy}>
                     <Download size={22} />
-                    <span>{quality === "audio" ? "تحميل الصوت MP3" : "تحميل الفيديو الآن"}</span>
-                    <ChevronLeft size={20} />
+                    <span>{quality === "audio" ? t.downloadAudio : t.downloadVideo}</span>
+                    <Chevron size={20} />
                   </button>
                 )}
 
@@ -584,8 +629,8 @@ export default function Home() {
                   <div className="progress-panel" role="status" aria-live="polite">
                     <div className="progress-top">
                       <span className="progress-stage">
-                        {job.id === "pending" ? "جارٍ تجهيز الطلب…" : stageLabels[job.stage]}
-                        {job.status === "queued" && job.id !== "pending" ? " (في الانتظار)" : ""}
+                        {job.id === "pending" ? t.preparing : t.stages[job.stage]}
+                        {job.status === "queued" && job.id !== "pending" ? t.waitingSuffix : ""}
                       </span>
                       <span className="progress-percent">{Math.round(job.progress)}%</span>
                     </div>
@@ -594,11 +639,11 @@ export default function Home() {
                     </div>
                     <div className="progress-stats">
                       <span><Zap size={13} /> {job.speed || "—"}</span>
-                      <span><Clock3 size={13} /> متبقٍ {job.eta || "—"}</span>
+                      <span><Clock3 size={13} /> {t.etaLabel} {job.eta || "—"}</span>
                       <span><FileVideo size={13} /> {job.downloaded || "—"}{job.total ? ` / ${job.total}` : ""}</span>
                     </div>
                     <button className="cancel-button" type="button" onClick={cancelDownload} disabled={job.id === "pending"}>
-                      <X size={15} /> إلغاء التحميل
+                      <X size={15} /> {t.cancel}
                     </button>
                   </div>
                 )}
@@ -608,14 +653,14 @@ export default function Home() {
                     <div className="done-copy">
                       <CheckCircle2 size={20} />
                       <span>
-                        جاهز — {job.fileName ? job.fileName.slice(0, 42) : "الملف"} {job.fileSize ? `(${formatBytes(job.fileSize)})` : ""}
+                        {t.readyLine(job.fileName ? job.fileName.slice(0, 42) : t.fileFallback, job.fileSize ? formatBytes(job.fileSize, t.bytes) || "" : "")}
                       </span>
                     </div>
                     <div className="done-actions">
                       <button type="button" className="download-button small" onClick={() => startDownload(lastQuality)}>
-                        <RefreshCw size={17} /> تحميل مرة أخرى
+                        <RefreshCw size={17} /> {t.again}
                       </button>
-                      <button type="button" className="ghost-button" onClick={() => setJob(null)}>اختيار جودة أخرى</button>
+                      <button type="button" className="ghost-button" onClick={() => setJob(null)}>{t.otherQuality}</button>
                     </div>
                   </div>
                 )}
@@ -624,15 +669,15 @@ export default function Home() {
                   <div className="error-box job-error" role="alert">
                     <AlertCircle size={19} />
                     <div className="job-error-body">
-                      <span>{jobError}</span>
+                      <span>{errorMessage(t, jobError)}</span>
                       <button type="button" className="retry-button" onClick={retryDownload}>
-                        <RefreshCw size={14} /> إعادة المحاولة
+                        <RefreshCw size={14} /> {t.retry}
                       </button>
                     </div>
                   </div>
                 )}
 
-                <p className="download-hint"><ShieldCheck size={14} /> يُحذف الملف المؤقت من الخادم بعد إرسال التحميل</p>
+                <p className="download-hint"><ShieldCheck size={14} /> {t.hint}</p>
               </div>
             </div>
           </section>
@@ -641,8 +686,8 @@ export default function Home() {
         {history.length > 0 && (
           <section className="container history-section">
             <div className="section-heading compact-heading">
-              <div><span className="eyebrow"><History size={15} /> محفوظ على جهازك</span><h2>آخر التحميلات</h2></div>
-              <button className="text-button" onClick={clearHistory}><Trash2 size={15} /> مسح السجل</button>
+              <div><span className="eyebrow"><History size={15} /> {t.historyEyebrow}</span><h2>{t.historyTitle}</h2></div>
+              <button className="text-button" onClick={clearHistory}><Trash2 size={15} /> {t.historyClear}</button>
             </div>
             <div className="history-list">
               {history.map((item) => {
@@ -656,8 +701,8 @@ export default function Home() {
                         <img src={item.thumbnail} alt="" referrerPolicy="no-referrer" />
                       ) : <FileVideo size={21} />}
                     </span>
-                    <span className="history-copy"><strong>{item.title}</strong><small><Icon size={12} style={{ color: meta.color }} /> {meta.name} · {qualityNames[item.quality]?.title || item.quality}</small></span>
-                    <ChevronLeft className="history-arrow" size={18} />
+                    <span className="history-copy"><strong>{item.title}</strong><small><Icon size={12} style={{ color: meta.color }} /> {t.platforms[item.platform] || t.platforms.other} · {t.quality[item.quality]?.title || item.quality}</small></span>
+                    <Chevron className="history-arrow" size={18} />
                   </button>
                 );
               })}
@@ -667,36 +712,45 @@ export default function Home() {
 
         <section className="container features-section" id="features">
           <div className="section-heading">
-            <span className="eyebrow"><Zap size={15} /> مصمم ليكون سهلًا وقويًا</span>
-            <h2>كل ما تحتاجه، بدون تعقيد</h2>
-            <p>من الرابط إلى الملف الجاهز في ثلاث خطوات بسيطة.</p>
+            <span className="eyebrow"><Zap size={15} /> {t.featuresEyebrow}</span>
+            <h2>{t.featuresTitle}</h2>
+            <p>{t.featuresSub}</p>
           </div>
           <div className="features-grid">
-            <article className="feature-card"><span className="feature-icon green"><FileVideo size={24} /></span><h3>جودات متعددة</h3><p>اختر الدقة المناسبة لك، من أحجام خفيفة حتى 4K عندما تتوفر في الفيديو الأصلي.</p></article>
-            <article className="feature-card"><span className="feature-icon purple"><AudioLines size={24} /></span><h3>استخراج الصوت</h3><p>حوّل الفيديو إلى ملف MP3 بجودة عالية واحتفظ بالمقاطع والبودكاست المفضلة.</p></article>
-            <article className="feature-card"><span className="feature-icon blue"><Gauge size={24} /></span><h3>تحميل لا يستسلم</h3><p>محاولات متعددة تلقائيًا، واستكمال التحميل، وتقدّم مباشر مع إمكانية الإلغاء في أي لحظة.</p></article>
-            <article className="feature-card"><span className="feature-icon green"><LockKeyhole size={24} /></span><h3>خصوصية أوضح</h3><p>لا حسابات ولا كلمات مرور. تُعالج الملفات مؤقتًا وتُحذف بعد إرسالها إلى جهازك.</p></article>
-            <article className="feature-card"><span className="feature-icon purple"><Sparkles size={24} /></span><h3>أكثر من أربع منصات</h3><p>يوتيوب وإنستغرام وفيسبوك وتيك توك، إضافة إلى X وريديت وفيميو وتويش وغيرها.</p></article>
-            <article className="feature-card"><span className="feature-icon blue"><ShieldCheck size={24} /></span><h3>توافق أقصى</h3><p>وضع H.264 عند الحاجة ليعمل الفيديو على التلفاز والهواتف القديمة وبرامج المونتاج.</p></article>
+            {t.features.map((feature, index) => {
+              const { icon: Icon, tone } = featureIcons[index] || featureIcons[0];
+              return (
+                <article className="feature-card" key={feature.title}>
+                  <span className={`feature-icon ${tone}`}><Icon size={24} /></span>
+                  <h3>{feature.title}</h3>
+                  <p>{feature.text}</p>
+                </article>
+              );
+            })}
           </div>
         </section>
 
         <section className="container how-section" id="how">
-          <div className="section-heading"><span className="eyebrow">ثلاث خطوات فقط</span><h2>كيف يعمل نَزّل؟</h2></div>
+          <div className="section-heading"><span className="eyebrow">{t.howEyebrow}</span><h2>{t.howTitle}</h2></div>
           <div className="steps-grid">
-            <article><span className="step-number">01</span><div><h3>انسخ الرابط</h3><p>من يوتيوب أو إنستغرام أو فيسبوك أو تيك توك، انسخ رابط المنشور العام.</p></div></article>
-            <article><span className="step-number">02</span><div><h3>الصقه هنا</h3><p>سنجلب الغلاف والعنوان والجودات المتاحة تلقائيًا دون تسجيل دخول.</p></div></article>
-            <article><span className="step-number">03</span><div><h3>اختر وحمّل</h3><p>حدد جودة الفيديو أو صيغة MP3، وتابع التقدّم حتى يصل الملف إلى جهازك.</p></div></article>
+            {t.steps.map((step, index) => (
+              <article key={step.title}>
+                <span className="step-number">{String(index + 1).padStart(2, "0")}</span>
+                <div><h3>{step.title}</h3><p>{step.text}</p></div>
+              </article>
+            ))}
           </div>
         </section>
 
         <section className="container faq-section" id="faq">
-          <div className="section-heading"><span className="eyebrow">معلومات مفيدة</span><h2>الأسئلة الشائعة</h2></div>
+          <div className="section-heading"><span className="eyebrow">{t.faqEyebrow}</span><h2>{t.faqTitle}</h2></div>
           <div className="faq-list">
-            <details><summary>هل يدعم الفيديوهات الخاصة أو المحمية؟<ChevronLeft size={19} /></summary><p>لا. الأداة مصممة للمحتوى العام فقط، ولا تتجاوز تسجيل الدخول أو إعدادات الخصوصية أو إدارة الحقوق الرقمية.</p></details>
-            <details><summary>ماذا يحدث عند تعطّل التحميل في المنتصف؟<ChevronLeft size={19} /></summary><p>يعيد المحرك المحاولة تلقائيًا عدة مرات، ويستكمل الأجزاء الناقصة قبل الدمج. وإن فشل، يظهر زر «إعادة المحاولة» مع سبب واضح.</p></details>
-            <details><summary>لماذا لا تظهر جميع الجودات لكل فيديو؟<ChevronLeft size={19} /></summary><p>تعتمد الجودات على ما نشرته المنصة أصلًا. لا يمكن إنشاء دقة 4K حقيقية لفيديو رُفع بدقة أقل.</p></details>
-            <details><summary>هل يمكنني استخدام أي فيديو بعد تحميله؟<ChevronLeft size={19} /></summary><p>التحميل لا ينقل ملكية المحتوى. تأكد من حصولك على إذن المالك أو وجود ترخيص يسمح بالاستخدام، خصوصًا عند إعادة النشر أو الاستخدام التجاري.</p></details>
+            {t.faqs.map((item) => (
+              <details key={item.q}>
+                <summary>{item.q}<Chevron size={19} /></summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
           </div>
         </section>
       </main>
@@ -704,18 +758,18 @@ export default function Home() {
       <footer className="footer">
         <div className="container footer-inner">
           <div className="footer-top">
-            <a className="brand footer-brand" href="#"><span className="brand-mark"><Download size={19} /></span><span className="brand-word">{BRAND.name}</span></a>
+            <a className="brand footer-brand" href="#"><span className="brand-mark"><Download size={19} /></span><span className="brand-word">{t.brandWord}</span></a>
             <div className="footer-credit">
               <a href={`https://github.com/${BRAND.handle}`} target="_blank" rel="noopener noreferrer">
-                صُنع بواسطة {BRAND.owner} (@{BRAND.handle})
+                {t.madeBy(BRAND.owner, BRAND.handle)}
               </a>
-              <a href={BRAND.repo} target="_blank" rel="noopener noreferrer"><GitBranch size={12} /> المصدر على GitHub</a>
+              <a href={BRAND.repo} target="_blank" rel="noopener noreferrer"><GitBranch size={12} /> {t.source}</a>
               <span className="version-tag" dir="ltr">v{BRAND.version}</span>
             </div>
           </div>
           <div className="footer-bottom">
-            <p>حمّل المحتوى الذي تملكه أو لديك إذن باستخدامه، واحترم حقوق صنّاع المحتوى.</p>
-            <span>© {BRAND.year} {BRAND.name} — جميع الحقوق محفوظة</span>
+            <p>{t.legal}</p>
+            <span>{t.rights(BRAND.year, t.brandWord)}</span>
           </div>
         </div>
       </footer>
@@ -723,8 +777,8 @@ export default function Home() {
       {toast && (
         <div className="toast" role="status">
           <CheckCircle2 size={20} />
-          <span>{toast}</span>
-          <button onClick={() => setToast("")} aria-label="إغلاق التنبيه"><X size={16} /></button>
+          <span>{t.toasts[toast] ?? toast}</span>
+          <button onClick={() => setToast(null)} aria-label={t.closeToast}><X size={16} /></button>
         </div>
       )}
     </div>

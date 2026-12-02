@@ -405,67 +405,85 @@ export function formatArguments(quality: string, compat = false): string[] {
   ];
 }
 
-export function friendlyError(error: unknown): { message: string; status: number } {
-  const code = error instanceof Error ? error.message : "UNKNOWN";
+export type FriendlyError = { code: string; message: string; status: number };
+
+/**
+ * Maps a raw failure to a stable `code` (the UI shows it in the active language)
+ * plus an Arabic message for direct API consumers.
+ */
+export function friendlyError(error: unknown): FriendlyError {
+  const raw = error instanceof Error ? error.message : "UNKNOWN";
   const details =
     error instanceof Error && "details" in error
       ? String((error as Error & { details?: string }).details || "")
       : "";
-  const text = `${code}\n${details}`.toLowerCase();
+  const text = `${raw}\n${details}`.toLowerCase();
 
-  if (code === "INVALID_URL") {
-    return { message: "الرابط غير صالح. تأكد من نسخه كاملًا ثم حاول مجددًا.", status: 400 };
+  if (raw === "INVALID_URL") {
+    return { code: "INVALID_URL", message: "الرابط غير صالح. تأكد من نسخه كاملًا ثم حاول مجددًا.", status: 400 };
   }
-  if (code === "UNSUPPORTED_PLATFORM") {
+  if (raw === "UNSUPPORTED_PLATFORM") {
     return {
+      code: "UNSUPPORTED_PLATFORM",
       message:
         "هذا الموقع غير مدعوم. المدعوم حاليًا: يوتيوب، إنستغرام، فيسبوك، تيك توك، ومنصات أخرى مثل X وريديت وفيميو وتويتر وتويش وساوندكلاود.",
       status: 400,
     };
   }
-  if (code === "LIVE_NOT_SUPPORTED") {
-    return { message: "البث المباشر غير مدعوم. جرّب بعد انتهاء البث ونشر التسجيل.", status: 422 };
+  if (raw === "LIVE_NOT_SUPPORTED") {
+    return { code: "LIVE_NOT_SUPPORTED", message: "البث المباشر غير مدعوم. جرّب بعد انتهاء البث ونشر التسجيل.", status: 422 };
   }
-  if (code === "TIMEOUT") {
-    return { message: "استغرق جلب الفيديو وقتًا طويلًا. أعد المحاولة، فالاتصال قد يتحسن.", status: 504 };
+  if (raw === "TIMEOUT") {
+    return { code: "TIMEOUT", message: "استغرق جلب الفيديو وقتًا طويلًا. أعد المحاولة، فالاتصال قد يتحسن.", status: 504 };
+  }
+  if (raw === "TOO_MANY_JOBS") {
+    return { code: "TOO_MANY_JOBS", message: "الخادم مشغول الآن. أعد المحاولة بعد قليل.", status: 429 };
+  }
+  if (raw === "OUTPUT_NOT_FOUND") {
+    return {
+      code: "NO_VIDEO",
+      message: "لم نجد فيديو قابلًا للتحميل في هذا الرابط. تأكد أنه رابط منشور وليس حسابًا أو صفحة رئيسية.",
+      status: 422,
+    };
   }
   if (text.includes("not a bot") || text.includes("sign in to confirm") || text.includes("too many requests")) {
     return {
+      code: "BOT_CHECK",
       message:
         "يوتيوب رفض الطلب من عنوان الخادم (تحقق أمني). الحل: أضف ملف cookies.txt أو متغيّر YTDLP_PROXY، أو شغّل الأداة على جهازك/خادم بسرعة إنترنت سكنية.",
       status: 403,
     };
   }
   if (text.includes("age") && text.includes("confirm")) {
-    return {
-      message: "هذا الفيديو مقيّد بعمر معيّن ويحتاج ملف cookies من حساب مسجّل لتحميله.",
-      status: 403,
-    };
+    return { code: "AGE_RESTRICTED", message: "هذا الفيديو مقيّد بعمر معيّن ويحتاج ملف cookies من حساب مسجّل لتحميله.", status: 403 };
   }
   if (text.includes("private") || text.includes("login") || text.includes("sign in") || text.includes("cookies")) {
     return {
+      code: "PRIVATE",
       message:
         "هذا الفيديو خاص أو يتطلب تسجيل الدخول. المنشورات العامة فقط مدعومة؛ أضف cookies من حسابك إن كان المحتوى يخصك.",
       status: 403,
     };
   }
   if (text.includes("unavailable") || text.includes("not available") || text.includes("removed") || text.includes("deleted")) {
-    return { message: "الفيديو غير متاح، ربما حُذف أو فُرضت عليه قيود من المنصة.", status: 404 };
+    return { code: "UNAVAILABLE", message: "الفيديو غير متاح، ربما حُذف أو فُرضت عليه قيود من المنصة.", status: 404 };
   }
   if (text.includes("unsupported url") || text.includes("no video formats") || text.includes("no suitable")) {
     return {
+      code: "NO_VIDEO",
       message: "لم نجد فيديو قابلًا للتحميل في هذا الرابط. تأكد أنه رابط منشور وليس حسابًا أو صفحة رئيسية.",
       status: 422,
     };
   }
   if (text.includes("copyright") || text.includes("blocked") || text.includes("geo")) {
-    return { message: "المنصة تمنع تحميل هذا المحتوى بسبب قيود الناشر أو المنطقة.", status: 403 };
+    return { code: "BLOCKED", message: "المنصة تمنع تحميل هذا المحتوى بسبب قيود الناشر أو المنطقة.", status: 403 };
   }
   if (text.includes("timed out") || text.includes("connection") || text.includes("network")) {
-    return { message: "تعذّر الاتصال بالمصدر. تحقق من الشبكة وأعد المحاولة.", status: 502 };
+    return { code: "NETWORK", message: "تعذّر الاتصال بالمصدر. تحقق من الشبكة وأعد المحاولة.", status: 502 };
   }
 
   return {
+    code: "UNKNOWN",
     message: "تعذر إتمام العملية. تأكد أن الرابط عام وصحيح، ثم أعد المحاولة.",
     status: 422,
   };

@@ -18,7 +18,7 @@ export async function GET() {
     });
   } catch {
     return NextResponse.json(
-      { ok: false, error: "أدوات المعالجة غير متاحة على الخادم." },
+      { ok: false, error: "أدوات المعالجة غير متاحة على الخادم.", errorCode: "ENGINE_UNAVAILABLE" },
       { status: 503 },
     );
   }

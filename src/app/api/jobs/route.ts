@@ -17,6 +17,6 @@ export async function POST(request: Request) {
     return NextResponse.json(job, { status: 201, headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     const friendly = friendlyError(error);
-    return NextResponse.json({ error: friendly.message }, { status: friendly.status });
+    return NextResponse.json({ error: friendly.message, errorCode: friendly.code }, { status: friendly.status });
   }
 }

@@ -3,7 +3,7 @@
  * يضبط هوية المالك في كل مكان بأمر واحد:
  *   node scripts/set-owner.mjs "اسمك الكامل" "github-username"
  *
- * يحدّث: src/lib/brand.ts · package.json · LICENSE · AUTHORS.md · README.md
+ * يحدّث: src/lib/brand.ts · package.json · LICENSE · AUTHORS.md · README.md · README.en.md
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -69,6 +69,13 @@ edit("README.md", (text) =>
   text
     .replace(/(<!-- OWNER:START -->)[\s\S]*?(<!-- OWNER:END -->)/, `<!-- OWNER:START -->\n**المالك والمؤلف:** ${name} — [@${handle}](https://github.com/${handle}) · **المستودع:** ${repoUrl}\n<!-- OWNER:END -->`)
     .replace(/github-username/g, handle),
+);
+
+edit("README.en.md", (text) =>
+  text.replace(
+    /(<!-- OWNER:START -->)[\s\S]*?(<!-- OWNER:END -->)/,
+    `<!-- OWNER:START -->\n**Owner & author:** ${name} — [@${handle}](https://github.com/${handle}) · **Repository:** ${repoUrl}\n<!-- OWNER:END -->`,
+  ),
 );
 
 console.log(`\nتم ضبط الهوية على: ${name} (@${handle})`);

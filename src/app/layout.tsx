@@ -15,7 +15,20 @@ export const metadata: Metadata = {
   description:
     "حمّل الفيديوهات العامة من يوتيوب وإنستغرام وفيسبوك وتيك توك، أو استخرج الصوت بصيغة MP3.",
   applicationName: BRAND.name,
-  keywords: ["تحميل فيديو", "يوتيوب", "تيك توك", "إنستغرام", "فيسبوك", "MP3", "yt-dlp"],
+  keywords: [
+    "تحميل فيديو",
+    "يوتيوب",
+    "تيك توك",
+    "إنستغرام",
+    "فيسبوك",
+    "MP3",
+    "yt-dlp",
+    "video downloader",
+    "YouTube",
+    "TikTok",
+    "Instagram",
+    "Facebook",
+  ],
   authors: [{ name: BRAND.owner, url: `https://github.com/${BRAND.handle}` }],
   creator: BRAND.owner,
   publisher: BRAND.owner,
@@ -47,8 +60,17 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ar" dir="rtl">
-      <body className={tajawal.variable}>{children}</body>
+    <html lang="ar" dir="rtl" suppressHydrationWarning>
+      <body className={tajawal.variable}>
+        {/* يطبّق اللغة المحفوظة قبل الرسم لتفادي وميض الاتجاه */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var l=localStorage.getItem('nazzil-lang');if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}",
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

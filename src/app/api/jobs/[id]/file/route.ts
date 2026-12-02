@@ -13,12 +13,15 @@ type Context = { params: Promise<{ id: string }> };
 export async function GET(_request: Request, { params }: Context) {
   const { id } = await params;
   const job = getJob(id);
-  if (!job) return NextResponse.json({ error: "انتهت صلاحية الملف. أعد التحميل من جديد." }, { status: 404 });
+  if (!job) return NextResponse.json({ error: "انتهت صلاحية الملف. أعد التحميل من جديد.", errorCode: "SESSION_EXPIRED" }, { status: 404 });
 
   const file = getJobFile(id);
   if (!file) {
     return NextResponse.json(
-      { error: job.status === "running" ? "الملف ما زال قيد التجهيز." : "الملف غير متاح. أعد المحاولة." },
+      {
+        error: job.status === "running" ? "الملف ما زال قيد التجهيز." : "الملف غير متاح. أعد المحاولة.",
+        errorCode: "JOB_NOT_READY",
+      },
       { status: 409 },
     );
   }
@@ -46,6 +49,6 @@ export async function GET(_request: Request, { params }: Context) {
       },
     });
   } catch {
-    return NextResponse.json({ error: "تعذر قراءة الملف المؤقت. أعد التحميل." }, { status: 410 });
+    return NextResponse.json({ error: "تعذر قراءة الملف المؤقت. أعد التحميل.", errorCode: "FILE_GONE" }, { status: 410 });
   }
 }

@@ -30,6 +30,7 @@ export interface JobView {
   fileName: string | null;
   fileSize: number | null;
   error: string | null;
+  errorCode: string | null;
   attempt: number;
   createdAt: number;
   updatedAt: number;
@@ -84,6 +85,7 @@ export function toView(job: Job): JobView {
     fileName: job.fileName,
     fileSize: job.fileSize,
     error: job.error,
+    errorCode: job.errorCode,
     attempt: job.attempt,
     createdAt: job.createdAt,
     updatedAt: job.updatedAt,
@@ -120,6 +122,7 @@ export function createJob(input: { url: string; quality?: string | null; compat?
     fileName: null,
     fileSize: null,
     error: null,
+    errorCode: null,
     attempt: 0,
     createdAt: now,
     updatedAt: now,
@@ -153,6 +156,7 @@ export function cancelJob(id: string): JobView | null {
   job.status = "canceled";
   job.stage = "done";
   job.error = "تم إلغاء التحميل.";
+  job.errorCode = "CANCELED";
   job.updatedAt = Date.now();
   void cleanupFiles(job);
   return toView(job);
@@ -315,6 +319,7 @@ async function runJob(job: Job) {
       job.status = "error";
       job.stage = "done";
       job.error = friendly.message;
+      job.errorCode = friendly.code;
     }
     job.updatedAt = Date.now();
     if (workDir) await rm(workDir, { recursive: true, force: true }).catch(() => undefined);
