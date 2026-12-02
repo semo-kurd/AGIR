@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Tajawal } from "next/font/google";
-import { BRAND } from "@/lib/brand";
+import { BRAND } from "@/core/brand";
 import "./globals.css";
 
 const tajawal = Tajawal({

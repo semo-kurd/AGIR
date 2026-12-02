@@ -87,7 +87,7 @@ docker build -t nazzil .
 docker run -p 3000:3000 --env-file .env nazzil
 ```
 
-> Note: jobs are kept in process memory. For multiple servers or frequent restarts, run a single instance behind a proxy or replace `src/lib/jobs.ts` with an external store (Redis/Supabase).
+> Note: jobs are kept in process memory. For multiple servers or frequent restarts, run a single instance behind a proxy or use an external store (Redis/Supabase) in the private development source.
 
 ### Vercel
 
@@ -107,10 +107,11 @@ src/
 │     ├─ jobs/[id]/file/route.ts   Stream the final file
 │     ├─ download/route.ts         Direct path without progress
 │     └─ health/route.ts           Engine check
-├─ lib/media.ts                    Validation, cookies/proxy, extraction strategies, error codes
-├─ lib/jobs.ts                     Queue, progress, cancel, cleanup
-└─ lib/i18n.ts                     Interface strings in Arabic and English
+├─ core/                           Obfuscated modules and integrity checking
+└─ instrumentation.ts              Startup integrity check
 ```
+
+> The published version is obfuscated. The integrity check rejects changes to covered files at server startup or when API routes run; source files may be unavailable for checking on serverless hosts. Obfuscation and checks can be bypassed by someone who controls their own copy.
 
 ## Quick API test
 
