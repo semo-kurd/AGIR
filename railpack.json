@@ -5,6 +5,6 @@
     "node": "22"
   },
   "deploy": {
-    "aptPackages": ["...", "python3", "yt-dlp", "ffmpeg"]
+    "aptPackages": ["...", "curl", "python3", "yt-dlp", "ffmpeg"]
   }
 }
