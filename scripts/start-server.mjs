@@ -1,6 +1,14 @@
-import { spawn } from "node:child_process";
+import { execFile, spawn } from "node:child_process";
 import http from "node:http";
 import { createRequire } from "node:module";
+import { existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+
+// Use the bundled executable when available; allow an explicit override.
+const bundledDownloader = fileURLToPath(new URL("./yt-dlp-cloud.sh", import.meta.url));
+if (!process.env.YTDLP_PATH && existsSync(fileURLToPath(new URL("../vendor/yt-dlp/yt-dlp", import.meta.url)))) {
+  process.env.YTDLP_PATH = bundledDownloader;
+}
 
 const require = createRequire(import.meta.url);
 const nextCli = require.resolve("next/dist/bin/next");
@@ -10,6 +18,15 @@ if (!/^\d+$/.test(port) || Number(port) < 1 || Number(port) > 65535) {
   process.exit(1);
 }
 
+for (const [label, command, args] of [
+  ["yt-dlp", process.env.YTDLP_PATH || "yt-dlp", ["--version"]],
+  ["ffmpeg", process.env.FFMPEG_PATH || "ffmpeg", ["-version"]],
+]) {
+  execFile(command, args, { timeout: 15000 }, (error, stdout) => {
+    if (error) console.error(`[nazzil] ${label} unavailable (code=${error.code ?? "unknown"}).`);
+    else console.log(`[nazzil] ${label} ready: ${stdout.split("\n")[0]}`);
+  });
+}
 console.log(`[nazzil] Starting Next.js on 0.0.0.0:${port}`);
 const child = spawn(process.execPath, [nextCli, "start", "-H", "0.0.0.0"], {
   stdio: "inherit",

@@ -4,15 +4,7 @@
   "packages": {
     "node": "22"
   },
-  "steps": {
-    "build": {
-      "commands": ["...", "node scripts/install-ytdlp.mjs"]
-    }
-  },
   "deploy": {
-    "aptPackages": ["...", "curl", "python3", "ffmpeg"],
-    "variables": {
-      "YTDLP_PATH": "/app/scripts/yt-dlp-cloud.sh"
-    }
+    "aptPackages": ["...", "curl", "python3", "ffmpeg"]
   }
 }
