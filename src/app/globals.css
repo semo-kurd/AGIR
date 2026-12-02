@@ -1864,3 +1864,48 @@ body { background: #080c0a; }
 @media(prefers-reduced-motion:reduce){.cinematic-background .cinematic-glow,.cinematic-particle,.ambient,.hero-art,.hero-orbit span,.hero-intro,.quick-grid .quick-item,.hero h1 span,.hero-badge svg,.studio-kicker svg,.cinematic-visible .studio-header,.cinematic-visible .extras-intro,.cinematic-visible .section-heading,.cinematic-visible .studio-feature,.cinematic-visible .feature-card,.cinematic-visible .extras-tile,.cinematic-visible .steps-grid article,.discover-dialog,.nchat-panel,.support-widget-panel{animation:none !important}.hero h1 span{-webkit-text-fill-color:currentColor;background:none;color:#d2f58b}.cinematic-background{opacity:.5}}
 .quick-grid .quick-item,.cinematic-visible .studio-feature,.cinematic-visible .feature-card,.cinematic-visible .extras-tile,.cinematic-visible .steps-grid article{animation-fill-mode:backwards}
 .living-hint{display:flex;align-items:center;gap:9px;text-align:start;margin-top:15px;padding:10px 12px;border:1px solid #c5ee9d1c;border-radius:12px;background:linear-gradient(100deg,#c5ee9d0d,#ffffff03);color:#c7d9c1;font-size:12px;line-height:1.6}.living-hint-orb{display:grid;place-items:center;flex:none;width:25px;height:25px;border-radius:9px;background:#c7ee9b1a;color:#d1f2ac}.living-hint-orb svg{animation:cinematic-sparkle 4s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.living-hint-orb svg{animation:none!important}}
+
+/* Future glass: a luminous, dimensional identity, not an overlay on the controls. */
+:root{--background:#050a08;--surface:#0a1712;--surface-raised:#10231a;--accent:#caff81;--accent-hover:#e0ffab;--border:rgba(170,255,195,.13)}
+body,.footer{background:#050a08}
+.site-shell::before{height:1250px;background:radial-gradient(ellipse 65% 50% at 50% 15%,#166a4329,transparent 70%)}
+.header{background:rgba(4,13,9,.79);border-bottom:1px solid #b5fbc21c;box-shadow:0 8px 40px #0007;backdrop-filter:blur(24px)}
+.brand-mark{background:linear-gradient(145deg,#e7ffc4,#b6f56d 57%,#7edc81);box-shadow:0 0 24px #b5ff8c4d,0 6px 20px #0007}
+.lang-switch,.safe-pill{background:#a7ffbe09;border-color:#bcffcb26}
+.status-dot,.card-eyebrow-dot{background:#baff8c;box-shadow:0 0 8px #baff8c,0 0 22px #75ff92}
+.quick-discovery{padding-top:23px}
+.quick-title>span{color:#a9d8b7;letter-spacing:.015em}
+.quick-title button{color:#c8ffa4}
+.quick-item{min-height:50px;border:1px solid #98ffb727;border-radius:14px;background:linear-gradient(140deg,#17382cb8,#0c1a15d9);box-shadow:inset 0 1px #e5ffef18,0 7px 25px #0003;color:#e0f7e5;backdrop-filter:blur(12px);transition:transform .25s,border-color .25s,box-shadow .25s,background .25s}
+.quick-item svg{color:#c8ff93;filter:drop-shadow(0 0 6px #95ff9690)}
+.quick-item:hover{transform:translateY(-3px);border-color:#b8ffad77;background:linear-gradient(140deg,#255c40,#10241b);box-shadow:0 8px 30px #54e68624,inset 0 1px #eaffec30}
+.quick-more{background:linear-gradient(135deg,#3b6b38aa,#112b1c)}
+.quick-discovery+.hero{padding-top:68px}
+.hero-art{top:-30px;width:min(1350px,135vw);height:700px;background:linear-gradient(180deg,#050a0833 0%,#050a080a 42%,#050a08 100%),url('/brand/future-halo.webp') center 36% / cover no-repeat;mask-image:radial-gradient(ellipse 70% 65% at 50% 40%,#000 12%,transparent 83%);animation:future-art 14s ease-in-out infinite alternate}
+.hero-orbit{top:-35px;width:min(850px,105vw);opacity:.8}.hero-orbit span{border-color:#a8ffb42a;box-shadow:0 0 15px #69ff9d12}
+.hero-kicker{color:#abd5b5}.hero-kicker-line{background:#95ffb48a}
+.hero-badge{border-color:#acffb847;background:linear-gradient(110deg,#173c2bd9,#0a1f16d9);color:#d8ffc8;box-shadow:0 0 22px #71ff9b1c,inset 0 1px #d7ffe423}
+.hero h1{color:#f5fff6;text-shadow:0 4px 35px #000,0 0 40px #47cd7438}
+.hero h1 span{background-image:linear-gradient(100deg,#b6ff9c,#eaffcb,#91f6c0,#c9ff85);filter:drop-shadow(0 0 19px #9dff8d4d)}
+.hero-description{color:#c7dfcd;text-shadow:0 2px 18px #000}
+.downloader-card{border:1px solid #b5ffca38;background:linear-gradient(130deg,#19382eeb,#0b1c16f2 54%,#0a1913f5);box-shadow:0 35px 100px #000b,0 0 55px #70ff9b12,inset 0 1px #efffef2b;backdrop-filter:blur(24px)}
+.downloader-card::before{content:"";position:absolute;inset:0 12% auto;height:1px;background:linear-gradient(90deg,transparent,#ceffd3b3,transparent);pointer-events:none}
+.card-heading{border-color:#c9ffdc1c}.card-heading h2{color:#f1fff3}.card-eyebrow{color:#c3ffae}.card-index{border-color:#adffc426;color:#a0d9b1;background:#acffb30a}
+.url-input-wrap input{background:#04110dbf;border-color:#a7ffbb30;box-shadow:inset 0 3px 15px #0005;color:#f4fff3}
+.url-input-wrap input:focus{border-color:#b7ff98;box-shadow:0 0 0 3px #a0ff9624,0 0 24px #7cff9e20;outline:none}
+.paste-button{background:linear-gradient(145deg,#244536,#172f23);border-color:#a5ffc52e;color:#e1f8e6}
+.fetch-button,.download-button{background:linear-gradient(120deg,#e3ffc1,#b9ff83 50%,#8ff0a7);border-color:#cdffae;box-shadow:0 8px 35px #a7ff8038,inset 0 1px #fff9;color:#102318}
+.living-hint{background:linear-gradient(110deg,#90ffaf10,#87fca508);border-color:#a8ffbd29;color:#c7e4ce}.living-hint-orb{background:#a8ff9b22;color:#ceffb5;box-shadow:0 0 16px #8fff9d19}
+.platform-chip{background:#0b1e15bd;border-color:#a9ffc52c;color:#d1e6d3;box-shadow:inset 0 1px #ffffff0c}
+.studio-section,.features-section,.extras-section,.how-section,.faq-section{position:relative}
+.studio-feature,.feature-card,.extras-tile,.steps-grid article,.result-card,.extras-updates{background:linear-gradient(140deg,#17392eaa,#0b1913f2);border-color:#abffc527;box-shadow:inset 0 1px #edfff01a,0 14px 36px #0003;backdrop-filter:blur(10px)}
+.studio-feature:hover,.feature-card:hover,.extras-tile:hover{border-color:#baffac6b;box-shadow:0 16px 45px #0007,0 0 27px #76ff9c1a,inset 0 1px #eaffef24}
+.studio-feature-top svg,.feature-icon svg{filter:drop-shadow(0 0 8px #aaff9d5c)}
+.section-heading h2,.studio-header h2,.extras-intro h2{color:#effff1;text-shadow:0 0 32px #86ffa221}
+.discover-dialog,.nchat-panel,.support-widget-panel{border-color:#adffc747;box-shadow:0 25px 100px #000b,0 0 55px #83ff9f1c}
+.cinematic-grid{background-image:linear-gradient(#a4ffb70d 1px,transparent 1px),linear-gradient(90deg,#a4ffb70d 1px,transparent 1px);opacity:.6}
+@keyframes future-art{from{opacity:.60;filter:saturate(.95)}to{opacity:.83;filter:saturate(1.12)}}
+@media(max-width:700px){.quick-discovery{padding-top:15px}.quick-item{min-height:42px;border-radius:11px}.quick-discovery+.hero{padding-top:31px}.hero-art{top:-30px;width:150vw;height:485px;background-position:center top;animation:future-art-mobile 14s ease-in-out infinite alternate}.hero-orbit{top:-10px}.downloader-card{box-shadow:0 25px 70px #000a,0 0 35px #7dffa31a,inset 0 1px #e9ffef24}.hero h1{text-shadow:0 3px 20px #000,0 0 22px #000}.hero-description{text-shadow:0 2px 10px #000,0 2px 14px #000}.living-hint{font-size:11px}}
+@keyframes future-art-mobile{from{opacity:.37}to{opacity:.55}}
+@media(prefers-reduced-motion:reduce){.hero-art{animation:none!important;opacity:.56}.quick-item{transition:none}.hero h1 span{filter:none}}
+.hero h1 span{text-shadow:none}
