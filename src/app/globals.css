@@ -1821,3 +1821,46 @@ body { background: #080c0a; }
  .downloader-card{order:1;width:100%;margin-top:18px}.platforms{order:2;margin-top:14px;gap:6px}.platform-chip{min-height:33px;padding:5px 7px}
 }
 .quick-discovery { z-index: 110; }
+
+/* Living surfaces: all decoration is non-interactive and respects reduced motion. */
+.cinematic-background{position:absolute;inset:0 0 auto;height:1750px;overflow:hidden;pointer-events:none;z-index:0;contain:layout paint}
+.cinematic-glow{position:absolute;border-radius:50%;filter:blur(35px);will-change:transform,opacity}
+.glow-one{top:70px;inset-inline-start:-240px;width:560px;height:560px;background:radial-gradient(circle,#91c8841e,transparent 68%);animation:cinematic-drift 17s ease-in-out infinite alternate}
+.glow-two{top:490px;inset-inline-end:-230px;width:620px;height:620px;background:radial-gradient(circle,#b8df8115,transparent 68%);animation:cinematic-drift 22s ease-in-out -7s infinite alternate-reverse}
+.cinematic-grid{position:absolute;inset:0;background-image:linear-gradient(#d7f9c107 1px,transparent 1px),linear-gradient(90deg,#d7f9c107 1px,transparent 1px);background-size:82px 82px;mask-image:radial-gradient(ellipse 58% 28% at 50% 17%,#000 0,transparent 100%);opacity:.45}
+.cinematic-particle{position:absolute;width:3px;height:3px;border-radius:50%;background:#d7f6af;box-shadow:0 0 12px 2px #b1ec9266;opacity:.25;animation:cinematic-spark 7s ease-in-out infinite alternate}
+.cinematic-particle.p1{left:14%;top:11%;animation-delay:-1s}.cinematic-particle.p2{left:82%;top:14%;animation-delay:-4s}.cinematic-particle.p3{left:22%;top:26%;animation-delay:-2s}.cinematic-particle.p4{left:75%;top:32%;animation-delay:-5s}.cinematic-particle.p5{left:6%;top:43%;animation-delay:-3s}.cinematic-particle.p6{left:91%;top:48%;animation-delay:-6s}.cinematic-particle.p7{left:31%;top:57%;animation-delay:-2.5s}.cinematic-particle.p8{left:70%;top:63%;animation-delay:-1.4s}.cinematic-particle.p9{left:12%;top:76%;animation-delay:-4.5s}.cinematic-particle.p10{left:89%;top:81%;animation-delay:-.5s}
+.ambient-one{animation:cinematic-drift 20s ease-in-out infinite alternate}.ambient-two{animation:cinematic-drift 24s ease-in-out -8s infinite alternate-reverse}
+.hero-orbit{position:absolute;z-index:-1;top:10px;left:50%;width:min(660px,85vw);aspect-ratio:1.6;transform:translateX(-50%);pointer-events:none;opacity:.7;mask-image:radial-gradient(ellipse,#000 10%,transparent 75%)}
+.hero-orbit span{position:absolute;inset:14% 5%;border:1px solid #caf5a310;border-radius:50%;transform:rotate(-12deg);animation:cinematic-orbit 28s linear infinite}.hero-orbit span:nth-child(2){inset:20% 11%;transform:rotate(13deg);animation-duration:34s;animation-direction:reverse}.hero-orbit span:nth-child(3){inset:4% 14%;border-color:#c8ef9d0b;animation-duration:38s}
+.hero-art{animation:cinematic-breathe 14s ease-in-out infinite alternate}
+.hero-intro{animation:cinematic-arrive .8s cubic-bezier(.2,.7,.2,1) both}
+.quick-grid .quick-item{animation:cinematic-rise .6s cubic-bezier(.2,.7,.2,1) both}.quick-grid .quick-item:nth-child(2){animation-delay:.05s}.quick-grid .quick-item:nth-child(3){animation-delay:.1s}.quick-grid .quick-item:nth-child(4){animation-delay:.15s}.quick-grid .quick-item:nth-child(5){animation-delay:.2s}.quick-grid .quick-item:nth-child(6){animation-delay:.25s}
+.hero h1 span{background:linear-gradient(100deg,#d2f58b 10%,#efffc9 45%,#bfe98a 75%,#d2f58b);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:cinematic-text 11s ease-in-out infinite alternate}
+.hero-badge svg,.studio-kicker svg{animation:cinematic-sparkle 4s ease-in-out infinite}
+.cinematic-visible .studio-header,.cinematic-visible .extras-intro,.cinematic-visible .section-heading{animation:cinematic-arrive .7s cubic-bezier(.2,.7,.2,1) both}
+.cinematic-visible .studio-feature,.cinematic-visible .feature-card,.cinematic-visible .extras-tile,.cinematic-visible .steps-grid article{animation:cinematic-rise .65s cubic-bezier(.2,.7,.2,1) both}
+.cinematic-visible .studio-feature:nth-child(2),.cinematic-visible .feature-card:nth-child(2),.cinematic-visible .extras-tile:nth-child(2),.cinematic-visible .steps-grid article:nth-child(2){animation-delay:.07s}
+.cinematic-visible .studio-feature:nth-child(3),.cinematic-visible .feature-card:nth-child(3),.cinematic-visible .extras-tile:nth-child(3),.cinematic-visible .steps-grid article:nth-child(3){animation-delay:.14s}
+.cinematic-visible .studio-feature:nth-child(4),.cinematic-visible .feature-card:nth-child(4),.cinematic-visible .extras-tile:nth-child(4){animation-delay:.18s}
+.cinematic-visible .studio-feature:nth-child(5),.cinematic-visible .feature-card:nth-child(5),.cinematic-visible .extras-tile:nth-child(5){animation-delay:.22s}
+.cinematic-visible .studio-feature:nth-child(6),.cinematic-visible .feature-card:nth-child(6){animation-delay:.26s}
+.feature-card,.studio-feature,.extras-tile,.quick-item{position:relative;isolation:isolate}
+@media(hover:hover){.feature-card::after,.studio-feature::after,.extras-tile::after,.quick-item::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(210px circle at var(--glow-x,50%) var(--glow-y,50%),#d4f9ad24,transparent 70%);opacity:0;transition:opacity .3s}.feature-card:hover::after,.studio-feature:hover::after,.extras-tile:hover::after,.quick-item:hover::after{opacity:1}}
+.fetch-button,.download-button,.studio-cta,.nchat-launcher,.support-widget-launch{transition:transform .2s ease,box-shadow .25s ease,background .2s ease,border-color .2s ease}
+.fetch-button:hover:not(:disabled),.download-button:hover:not(:disabled),.studio-cta:hover,.nchat-launcher:hover,.support-widget-launch:hover{transform:translateY(-2px);box-shadow:0 12px 34px #bde78428}
+.fetch-button:active:not(:disabled),.download-button:active:not(:disabled),.studio-cta:active,.nchat-launcher:active,.support-widget-launch:active{transform:translateY(0) scale(.98)}
+.discover-dialog,.nchat-panel,.support-widget-panel{animation:cinematic-panel .25s ease-out both}
+@keyframes cinematic-drift{from{transform:translate3d(-20px,-15px,0) scale(.95);opacity:.55}to{transform:translate3d(35px,28px,0) scale(1.12);opacity:1}}
+@keyframes cinematic-spark{from{opacity:.12;transform:translateY(4px) scale(.7)}to{opacity:.65;transform:translateY(-13px) scale(1.2)}}
+@keyframes cinematic-orbit{from{rotate:0deg}to{rotate:360deg}}
+@keyframes cinematic-breathe{from{opacity:.25}to{opacity:.43}}
+@keyframes cinematic-text{from{background-position:0% 50%}to{background-position:100% 50%}}
+@keyframes cinematic-sparkle{0%,100%{opacity:.7;transform:scale(.92)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes cinematic-arrive{from{opacity:.1;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cinematic-rise{from{opacity:.1;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cinematic-panel{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:700px){.cinematic-grid{background-size:60px 60px}.cinematic-glow{filter:blur(22px)}.hero-orbit{top:20px;width:115vw;opacity:.5}.cinematic-particle:nth-last-child(-n+4){display:none}}
+@media(prefers-reduced-motion:reduce){.cinematic-background .cinematic-glow,.cinematic-particle,.ambient,.hero-art,.hero-orbit span,.hero-intro,.quick-grid .quick-item,.hero h1 span,.hero-badge svg,.studio-kicker svg,.cinematic-visible .studio-header,.cinematic-visible .extras-intro,.cinematic-visible .section-heading,.cinematic-visible .studio-feature,.cinematic-visible .feature-card,.cinematic-visible .extras-tile,.cinematic-visible .steps-grid article,.discover-dialog,.nchat-panel,.support-widget-panel{animation:none !important}.hero h1 span{-webkit-text-fill-color:currentColor;background:none;color:#d2f58b}.cinematic-background{opacity:.5}}
+.quick-grid .quick-item,.cinematic-visible .studio-feature,.cinematic-visible .feature-card,.cinematic-visible .extras-tile,.cinematic-visible .steps-grid article{animation-fill-mode:backwards}
+.living-hint{display:flex;align-items:center;gap:9px;text-align:start;margin-top:15px;padding:10px 12px;border:1px solid #c5ee9d1c;border-radius:12px;background:linear-gradient(100deg,#c5ee9d0d,#ffffff03);color:#c7d9c1;font-size:12px;line-height:1.6}.living-hint-orb{display:grid;place-items:center;flex:none;width:25px;height:25px;border-radius:9px;background:#c7ee9b1a;color:#d1f2ac}.living-hint-orb svg{animation:cinematic-sparkle 4s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.living-hint-orb svg{animation:none!important}}
