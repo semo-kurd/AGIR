@@ -1909,3 +1909,23 @@ body,.footer{background:#050a08}
 @keyframes future-art-mobile{from{opacity:.37}to{opacity:.55}}
 @media(prefers-reduced-motion:reduce){.hero-art{animation:none!important;opacity:.56}.quick-item{transition:none}.hero h1 span{filter:none}}
 .hero h1 span{text-shadow:none}
+
+/* More deliberate hierarchy, tactility and useful wayfinding. */
+.header-inner{position:relative}.nav-links a{position:relative;transition:color .2s}.nav-links a::after{content:"";position:absolute;inset-inline:0;bottom:-9px;height:2px;border-radius:2px;background:#b9ff99;transform:scaleX(0);transition:transform .25s;box-shadow:0 0 10px #aaff8d}.nav-links a:hover{color:#edfff1}.nav-links a:hover::after{transform:scaleX(1)}
+.quick-title>span{font-size:12px}.quick-title button{border-radius:8px;transition:background .2s,color .2s}.quick-title button:hover{color:#efffe1;background:#b8ff9f14}
+.downloader-card{overflow:hidden}.card-heading h2{letter-spacing:-.025em}.card-eyebrow{letter-spacing:.03em}
+.url-input-wrap input::placeholder{color:#99b4a499;opacity:1}.url-input-wrap input:hover{border-color:#b8ffca61}.paste-button:hover{border-color:#b4ffbc72;background:#234637}
+.living-hint{transition:border-color .25s,background .25s}.downloader-card:focus-within .living-hint{border-color:#b3ffa54d;background:#adff9d12}
+.studio-path{display:flex;align-items:center;gap:12px;margin:-11px 0 18px;color:#afd5b5;font-size:12px;font-weight:700}.studio-path>span:first-child{display:inline-flex;align-items:center;gap:7px;color:#ddf6d9}.studio-path>span+span:before{content:"/";color:#74b28c;margin-inline-end:12px}.studio-path-dot{width:7px;height:7px;border-radius:50%;background:#bcff9c;box-shadow:0 0 12px #b3ff9b}
+.studio-feature,.feature-card{overflow:hidden}.studio-feature:before,.feature-card:before{content:"";position:absolute;inset:auto -35px -75px auto;width:165px;height:165px;border:1px solid #c1ffc00c;border-radius:50%;box-shadow:0 0 0 23px #a4ffb406,0 0 0 47px #a4ffb404;pointer-events:none}
+.studio-number{color:#a5cca9;letter-spacing:.14em;font-variant-numeric:tabular-nums}.studio-icon,.feature-icon{box-shadow:inset 0 1px #e2ffe324,0 6px 18px #0003}.studio-feature h3,.feature-card h3{color:#f0fff2}.studio-feature p,.feature-card p{color:#b9cfc0;max-width:33em}
+.studio-feature:nth-child(1),.studio-feature:nth-child(5){background:linear-gradient(145deg,#204c35cf,#0c1c15f2)}
+.studio-foot{padding:14px 16px;border:1px solid #a7f9bd20;border-radius:14px;background:#9fffad08;color:#b7d2bb}.studio-foot svg{color:#c4f5a0}
+.eyebrow,.studio-kicker{color:#c5f4a9}.section-heading h2{line-height:1.25}.section-heading p,.studio-header p,.extras-intro p{color:#b5cbbb}
+.extras-tile{min-height:82px}.extras-tile strong{color:#effff1}.extras-tile small{color:#b5cdb9}.extras-tile>svg:first-child{filter:drop-shadow(0 0 8px #b6ff9a6e)}
+.steps-grid article{position:relative;overflow:hidden}.steps-grid article:after{content:"";position:absolute;inset-block:16px;inset-inline-start:0;width:2px;background:linear-gradient(transparent,#baff9f8c,transparent)}.step-number{box-shadow:0 0 20px #a9ff9b1c}
+.faq-list details{border-bottom:1px solid #c6ffd21c;transition:background .25s,border-color .25s}.faq-list details:hover,.faq-list details[open]{background:#b0ffc60a;border-color:#b8ffc445}.faq-list summary{padding-inline:12px;border-radius:8px;color:#e6f4e8}.faq-list details p{padding-inline:12px;color:#bed0c1;line-height:1.9}
+.footer{background:linear-gradient(180deg,#0a1912,#050a08);border-top:1px solid #baffc326}.footer-credit a:hover{color:#dcffc4}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #ceff9e;outline-offset:3px}
+@media(max-width:700px){.quick-title>span{font-size:11px}.studio-path{margin:-4px 0 16px;flex-wrap:wrap;gap:5px;font-size:11px}.studio-path>span+span:before{margin-inline-end:7px}.studio-foot{padding:12px}.studio-feature:before,.feature-card:before{width:110px;height:110px}.faq-list summary{padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.nav-links a::after,.faq-list details,.quick-title button,.living-hint{transition:none}}
