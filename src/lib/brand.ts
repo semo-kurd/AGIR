@@ -11,7 +11,7 @@ export const BRAND = {
   owner: "semoheva123",
   handle: "semoheva123",
   repo: "https://github.com/semoheva123/nazzil",
-  license: "MIT",
+  license: "Proprietary",
 } as const;
 
 export const CREDIT = `${BRAND.name} · صُنع بواسطة ${BRAND.owner} (@${BRAND.handle})`;

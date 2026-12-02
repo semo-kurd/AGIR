@@ -120,6 +120,10 @@ python3 scripts/jobtest.py '[{"url":"https://youtu.be/dQw4w9WgXcQ","quality":"72
 
 It prints the state, progress and speed, then downloads the file and verifies it with ffprobe.
 
+## License
+
+Proprietary — all rights reserved. The code may not be copied, modified or distributed without written permission from the owner. See [LICENSE](LICENSE).
+
 ## Legal notes
 
 Download only what you own or have permission to use. Respect each platform's terms and content creators' rights; republishing or commercial use of protected content is your responsibility.
