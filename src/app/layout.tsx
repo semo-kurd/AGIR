@@ -1,0 +1,55 @@
+import type { Metadata, Viewport } from "next";
+import { Tajawal } from "next/font/google";
+import { BRAND } from "@/lib/brand";
+import "./globals.css";
+
+const tajawal = Tajawal({
+  subsets: ["arabic", "latin"],
+  weight: ["400", "500", "700", "800", "900"],
+  display: "swap",
+  variable: "--font-tajawal",
+});
+
+export const metadata: Metadata = {
+  title: `${BRAND.name} — تحميل الفيديوهات بجودة عالية`,
+  description:
+    "حمّل الفيديوهات العامة من يوتيوب وإنستغرام وفيسبوك وتيك توك، أو استخرج الصوت بصيغة MP3.",
+  applicationName: BRAND.name,
+  keywords: ["تحميل فيديو", "يوتيوب", "تيك توك", "إنستغرام", "فيسبوك", "MP3", "yt-dlp"],
+  authors: [{ name: BRAND.owner, url: `https://github.com/${BRAND.handle}` }],
+  creator: BRAND.owner,
+  publisher: BRAND.owner,
+  metadataBase: new URL(BRAND.repo),
+  openGraph: {
+    title: `${BRAND.name} — ${BRAND.tagline}`,
+    description: "تحميل فيديوهات عامة من أربع منصات وأكثر، بجودات متعددة أو MP3.",
+    url: BRAND.repo,
+    siteName: BRAND.name,
+    type: "website",
+    locale: "ar_AR",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${BRAND.name} — ${BRAND.tagline}`,
+    description: "أداة عربية لتحميل الفيديوهات العامة بجودة عالية.",
+  },
+  other: {
+    author: BRAND.owner,
+    "project-fingerprint": BRAND.fingerprint,
+    "source-repository": BRAND.repo,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0b0d0c",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="ar" dir="rtl">
+      <body className={tajawal.variable}>{children}</body>
+    </html>
+  );
+}

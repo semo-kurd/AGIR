@@ -1,0 +1,48 @@
+{
+  "name": "nazzil-video-downloader",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -H 0.0.0.0 -p 3000",
+    "build": "next build",
+    "start": "next start -H 0.0.0.0 -p 3000",
+    "lint": "next lint",
+    "preview": "next build && next start -H 0.0.0.0 -p 3000",
+    "verify:brand": "node scripts/verify-brand.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "latest",
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "typescript": "latest"
+  },
+  "description": "أداة عربية لتحميل الفيديوهات العامة من يوتيوب وإنستغرام وفيسبوك وتيك توك بجودة عالية أو MP3",
+  "author": "semoheva123 (https://github.com/semoheva123)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/semoheva123/nazzil.git"
+  },
+  "bugs": {
+    "url": "https://github.com/semoheva123/nazzil/issues"
+  },
+  "homepage": "https://github.com/semoheva123/nazzil#readme",
+  "keywords": [
+    "video-downloader",
+    "yt-dlp",
+    "ffmpeg",
+    "nextjs",
+    "arabic",
+    "rtl",
+    "youtube",
+    "tiktok",
+    "instagram",
+    "facebook"
+  ]
+}

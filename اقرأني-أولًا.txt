@@ -1,0 +1,22 @@
+نَزّل — أداة تحميل الفيديوهات
+==============================
+
+ماذا يوجد هنا؟
+  نسخة كاملة من الكود المصدري لمشروع «نَزّل».
+
+التشغيل على حاسوب:
+  1) ثبّت: Node.js 20+ / Python 3.10+ / FFmpeg
+  2) افتح Terminal داخل مجلد nazzil ثم:
+       npm install
+       python3 -m pip install -U yt-dlp
+       npm run dev
+  3) افتح المتصفح على:  http://localhost:3000
+
+أو عبر Docker:
+       docker build -t nazzil .
+       docker run -p 3000:3000 --env-file .env nazzil
+
+تغيير اسم المالك (إن كنت أنت المالك):
+       node scripts/set-owner.mjs "اسمك الكامل" "حسابك-على-جيت-هاب"
+
+التفاصيل الكاملة في README.md
