@@ -4,12 +4,6 @@ import { createRequire } from "node:module";
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-// Use the bundled executable when available; allow an explicit override.
-const bundledDownloader = fileURLToPath(new URL("./yt-dlp-cloud.sh", import.meta.url));
-if (!process.env.YTDLP_PATH && existsSync(fileURLToPath(new URL("../vendor/yt-dlp/yt-dlp", import.meta.url)))) {
-  process.env.YTDLP_PATH = bundledDownloader;
-}
-
 const require = createRequire(import.meta.url);
 const nextCli = require.resolve("next/dist/bin/next");
 const port = process.env.PORT || "3000";
@@ -18,8 +12,14 @@ if (!/^\d+$/.test(port) || Number(port) < 1 || Number(port) > 65535) {
   process.exit(1);
 }
 
+const bundled = fileURLToPath(new URL("../vendor/yt-dlp/yt-dlp", import.meta.url));
+const downloader = process.env.YTDLP_PATH
+  ? [process.env.YTDLP_PATH, ["--version"]]
+  : existsSync(bundled)
+    ? ["python3", [bundled, "--js-runtimes", "node", "--version"]]
+    : ["yt-dlp", ["--version"]];
 for (const [label, command, args] of [
-  ["yt-dlp", process.env.YTDLP_PATH || "yt-dlp", ["--version"]],
+  ["yt-dlp", ...downloader],
   ["ffmpeg", process.env.FFMPEG_PATH || "ffmpeg", ["-version"]],
 ]) {
   execFile(command, args, { timeout: 15000 }, (error, stdout) => {
