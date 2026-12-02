@@ -22,7 +22,6 @@ export const metadata: Metadata = {
     "إنستغرام",
     "فيسبوك",
     "MP3",
-    "yt-dlp",
     "video downloader",
     "YouTube",
     "TikTok",
@@ -48,7 +47,6 @@ export const metadata: Metadata = {
   },
   other: {
     author: BRAND.owner,
-    "source-repository": BRAND.repo,
   },
 };
 
