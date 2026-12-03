@@ -3,7 +3,7 @@
 **English** | [العربية](README.md)
 
 <!-- OWNER:START -->
-**Owner & author:** semo-kurd — [@semo-kurd](https://github.com/semo-kurd) · **Repository:** https://github.com/semo-kurd/nazzil
+**Owner & author:** semo-kurd — [@semo-kurd](https://github.com/semo-kurd) · **Repository:** https://github.com/semo-kurd/AGIR
 <!-- OWNER:END -->
 
 A bilingual web app (Arabic / English, RTL / LTR) for downloading public videos from **YouTube, Instagram, Facebook, TikTok** and many other platforms, with quality selection or MP3 audio extraction and live download progress.
@@ -17,7 +17,7 @@ A bilingual web app (Arabic / English, RTL / LTR) for downloading public videos 
 Requires Node.js 20+ and Python 3.10+:
 
 ```bash
-cd nazzil
+cd AGIR
 npm install
 python3 -m pip install -U yt-dlp      # or: brew install yt-dlp
 # FFmpeg: apt install ffmpeg | brew install ffmpeg | winget install Gyan.FFmpeg

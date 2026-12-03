@@ -26,12 +26,12 @@
   "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/semo-kurd/nazzil.git"
+    "url": "git+https://github.com/semo-kurd/AGIR.git"
   },
   "bugs": {
-    "url": "https://github.com/semo-kurd/nazzil/issues"
+    "url": "https://github.com/semo-kurd/AGIR/issues"
   },
-  "homepage": "https://github.com/semo-kurd/nazzil#readme",
+  "homepage": "https://github.com/semo-kurd/AGIR#readme",
   "keywords": [
     "video-downloader",
     "yt-dlp",

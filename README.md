@@ -3,7 +3,7 @@
 **العربية** | [English](README.en.md)
 
 <!-- OWNER:START -->
-**المالك والمؤلف:** semo-kurd — [@semo-kurd](https://github.com/semo-kurd) · **المستودع:** https://github.com/semo-kurd/nazzil
+**المالك والمؤلف:** semo-kurd — [@semo-kurd](https://github.com/semo-kurd) · **المستودع:** https://github.com/semo-kurd/AGIR
 <!-- OWNER:END -->
 
 
@@ -18,7 +18,7 @@
 يتطلب Node.js 20+ و Python 3.10+:
 
 ```bash
-cd nazzil
+cd AGIR
 npm install
 python3 -m pip install -U yt-dlp      # أو: brew install yt-dlp
 # FFmpeg: apt install ffmpeg | brew install ffmpeg | winget install Gyan.FFmpeg
