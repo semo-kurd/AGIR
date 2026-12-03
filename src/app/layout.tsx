@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     "حمّل الفيديوهات العامة من يوتيوب وإنستغرام وفيسبوك وتيك توك، أو استخرج الصوت بصيغة MP3.",
   applicationName: BRAND.name,
   manifest: "/manifest.webmanifest",
-  icons: { icon: "/brand/agir-fire-icon-192.png", apple: "/brand/agir-fire-icon-192.png" },
+  icons: { icon: "/brand/agir-flame-icon-192.png", apple: "/brand/agir-flame-icon-192.png" },
   appleWebApp: { capable: true, title: "آغر" },
   keywords: [
     "تحميل فيديو",

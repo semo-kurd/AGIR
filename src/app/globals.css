@@ -1962,3 +1962,13 @@ body{background:#100907;color:var(--text)}
 .cinematic-particle{background:#ffd49e;box-shadow:0 0 12px 2px #ff864d90}
 @media(prefers-reduced-motion:reduce){.flame-outer,.flame-inner,.flame-spark{animation:none!important}}
 .nazzil-focus-experiment .flame-outer,.nazzil-focus-experiment .flame-inner,.nazzil-focus-experiment .flame-spark{animation:none!important}
+/* Signature flame: layered light, a steady silhouette, and quiet rising embers. */
+.brand-mark{background:radial-gradient(circle at 50% 74%,#5d241398,transparent 63%),linear-gradient(145deg,#2b1711,#110b09);border-color:#ffb2734a;box-shadow:inset 0 1px #ffe1c21c,0 0 22px #ff6e2a30,0 7px 20px #0008}
+.agir-flame{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 6px #f94f1f66)}
+.fire-body{transform-origin:50% 86%;animation:fire-sway 3.4s ease-in-out infinite}.fire-core{transform-origin:50% 75%;animation:fire-heart 2.1s ease-in-out infinite alternate}.fire-aura{transform-origin:50% 63%;animation:fire-aura 3s ease-in-out infinite alternate}.fire-ember{animation:fire-rise 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.fire-ember-two{animation-delay:-1.4s}.fire-ember-three{animation-delay:-2.2s}
+@keyframes fire-sway{0%,100%{transform:rotate(-1.2deg) scale(1,1)}45%{transform:rotate(1.6deg) scale(.98,1.04)}70%{transform:rotate(-.5deg) scale(1.01,.99)}}
+@keyframes fire-heart{from{opacity:.82;transform:scale(.94,.95)}to{opacity:1;transform:scale(1.04,1.07)}}
+@keyframes fire-aura{from{opacity:.55;transform:scale(.94)}to{opacity:1;transform:scale(1.08)}}
+@keyframes fire-rise{0%{opacity:0;transform:translateY(3px) scale(.6)}30%{opacity:.85}100%{opacity:0;transform:translateY(-7px) scale(.35)}}
+@media(prefers-reduced-motion:reduce){.fire-body,.fire-core,.fire-aura,.fire-ember{animation:none!important}.fire-ember{opacity:.65}}
+.nazzil-focus-experiment .fire-body,.nazzil-focus-experiment .fire-core,.nazzil-focus-experiment .fire-aura,.nazzil-focus-experiment .fire-ember{animation:none!important}
