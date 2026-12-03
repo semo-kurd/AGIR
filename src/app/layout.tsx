@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   applicationName: BRAND.name,
   manifest: "/manifest.webmanifest",
   icons: { icon: "/brand/agir-icon-192.png", apple: "/brand/agir-icon-192.png" },
-  appleWebApp: { capable: true, title: "آغير" },
+  appleWebApp: { capable: true, title: "آغر" },
   keywords: [
     "تحميل فيديو",
     "يوتيوب",
