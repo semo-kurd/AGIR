@@ -67,7 +67,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{var l=localStorage.getItem('nazzil-lang');if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}",
+              "try{var l=localStorage.getItem('nazzil-lang');if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}if(localStorage.getItem('nazzil-lab-focus')==='on'){document.documentElement.classList.add('nazzil-focus-experiment');}}catch(e){}",
           }}
         />
         {children}
