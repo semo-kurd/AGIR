@@ -3,7 +3,7 @@
 **العربية** | [English](README.en.md)
 
 <!-- OWNER:START -->
-**المالك والمؤلف:** semoheva123 — [@semoheva123](https://github.com/semoheva123) · **المستودع:** https://github.com/semoheva123/nazzil
+**المالك والمؤلف:** semo-kurd — [@semo-kurd](https://github.com/semo-kurd) · **المستودع:** https://github.com/semo-kurd/nazzil
 <!-- OWNER:END -->
 
 

@@ -1,5 +1,5 @@
 # المؤلفون
 
-- **semoheva123** — المالك والمؤلف الأصلي — [@semoheva123](https://github.com/semoheva123)
+- **semo-kurd** — المالك والمؤلف الأصلي — [@semo-kurd](https://github.com/semo-kurd)
 
-المشروع: https://github.com/semoheva123/nazzil
+المشروع: https://github.com/semo-kurd/nazzil

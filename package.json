@@ -22,16 +22,16 @@
     "typescript": "latest"
   },
   "description": "أداة عربية لتحميل الفيديوهات العامة من يوتيوب وإنستغرام وفيسبوك وتيك توك بجودة عالية أو MP3",
-  "author": "semoheva123 (https://github.com/semoheva123)",
+  "author": "semo-kurd (https://github.com/semo-kurd)",
   "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/semoheva123/nazzil.git"
+    "url": "git+https://github.com/semo-kurd/nazzil.git"
   },
   "bugs": {
-    "url": "https://github.com/semoheva123/nazzil/issues"
+    "url": "https://github.com/semo-kurd/nazzil/issues"
   },
-  "homepage": "https://github.com/semoheva123/nazzil#readme",
+  "homepage": "https://github.com/semo-kurd/nazzil#readme",
   "keywords": [
     "video-downloader",
     "yt-dlp",

@@ -3,7 +3,7 @@
 **English** | [العربية](README.md)
 
 <!-- OWNER:START -->
-**Owner & author:** semoheva123 — [@semoheva123](https://github.com/semoheva123) · **Repository:** https://github.com/semoheva123/nazzil
+**Owner & author:** semo-kurd — [@semo-kurd](https://github.com/semo-kurd) · **Repository:** https://github.com/semo-kurd/nazzil
 <!-- OWNER:END -->
 
 A bilingual web app (Arabic / English, RTL / LTR) for downloading public videos from **YouTube, Instagram, Facebook, TikTok** and many other platforms, with quality selection or MP3 audio extraction and live download progress.
