@@ -1972,3 +1972,5 @@ body{background:#100907;color:var(--text)}
 @keyframes fire-rise{0%{opacity:0;transform:translateY(3px) scale(.6)}30%{opacity:.85}100%{opacity:0;transform:translateY(-7px) scale(.35)}}
 @media(prefers-reduced-motion:reduce){.fire-body,.fire-core,.fire-aura,.fire-ember{animation:none!important}.fire-ember{opacity:.65}}
 .nazzil-focus-experiment .fire-body,.nazzil-focus-experiment .fire-core,.nazzil-focus-experiment .fire-aura,.nazzil-focus-experiment .fire-ember{animation:none!important}
+.lang-picker{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 11px;border:1px solid #ffcfad2a;border-radius:999px;background:#ffffff07;color:#f2dbce}.lang-select{border:0;background:transparent;color:inherit;font:inherit;font-size:12px;font-weight:700;cursor:pointer;max-width:105px;outline-offset:4px}.lang-select option{background:#251710;color:#fff}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
