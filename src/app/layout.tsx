@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: `${BRAND.name} — ${BRAND.tagline}`,
-    description: "أداة عربية لتحميل الفيديوهات العامة بجودة عالية.",
+    description: "منصة متعددة اللغات لتحميل الفيديوهات العامة وأدوات المحتوى الذكية.",
   },
   other: {
     author: BRAND.owner,

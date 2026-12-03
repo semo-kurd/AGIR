@@ -1,12 +1,12 @@
 # AGIR — Video Downloader
 
-**English** | [العربية](README.md)
+**English** | [العربية](README.md) | [Kurmancî](README.ku.md)
 
 <!-- OWNER:START -->
 **Owner & author:** semo-kurd — [@semo-kurd](https://github.com/semo-kurd) · **Repository:** https://github.com/semo-kurd/AGIR
 <!-- OWNER:END -->
 
-A bilingual web app (Arabic / English, RTL / LTR) for downloading public videos from **YouTube, Instagram, Facebook, TikTok** and many other platforms, with quality selection or MP3 audio extraction and live download progress.
+A multilingual web platform (Arabic, English and Kurmanji Kurdish, with English fallback for some strings) for downloading public videos from **YouTube, Instagram, Facebook, TikTok** and many other platforms, with quality selection or MP3 audio extraction and live download progress.
 
 - **Interface:** Next.js 16 (App Router) + React + custom CSS (no heavy UI libraries).
 - **Engine:** `yt-dlp` fetches the video, `FFmpeg` merges video with audio and converts it to MP3.
@@ -83,8 +83,8 @@ The tool handles **public** videos only and does not bypass privacy or digital-r
 ### Recommended: Docker on a VPS
 
 ```bash
-docker build -t nazzil .
-docker run -p 3000:3000 --env-file .env nazzil
+docker build -t agir .
+docker run -p 3000:3000 --env-file .env agir
 ```
 
 > Note: jobs are kept in process memory. For multiple servers or frequent restarts, run a single instance behind a proxy or use an external store (Redis/Supabase) in the private development source.

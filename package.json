@@ -1,5 +1,5 @@
 {
-  "name": "nazzil-video-downloader",
+  "name": "agir-video-platform",
   "version": "1.0.0",
   "private": true,
   "scripts": {
@@ -21,7 +21,7 @@
     "@types/react-dom": "latest",
     "typescript": "latest"
   },
-  "description": "أداة عربية لتحميل الفيديوهات العامة من يوتيوب وإنستغرام وفيسبوك وتيك توك بجودة عالية أو MP3",
+  "description": "AGIR — multilingual video download and smart content tools | آغر — منصة متعددة اللغات للفيديو والأدوات الذكية",
   "author": "semo-kurd (https://github.com/semo-kurd)",
   "license": "SEE LICENSE IN LICENSE",
   "repository": {
@@ -33,23 +33,17 @@
   },
   "homepage": "https://github.com/semo-kurd/AGIR#readme",
   "keywords": [
+    "agir",
     "video-downloader",
-    "yt-dlp",
-    "ffmpeg",
-    "nextjs",
+    "video-tools",
+    "ai-assistant",
+    "multilingual",
+    "kurmanji",
+    "kurdish",
     "arabic",
-    "rtl",
-    "youtube",
-    "tiktok",
-    "instagram",
-    "facebook",
-    "bilingual",
-    "تحميل فيديو",
-    "تنزيل فيديو",
-    "يوتيوب",
-    "تيك توك",
-    "إنستغرام",
-    "فيسبوك",
-    "عربي"
+    "english",
+    "تحميل-فيديو",
+    "كردي",
+    "كورمانجي"
   ]
 }
