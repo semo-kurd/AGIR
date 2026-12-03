@@ -1,4 +1,4 @@
-# Nazzil — Video Downloader
+# AGIR — Video Downloader
 
 **English** | [العربية](README.md)
 
