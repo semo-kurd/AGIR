@@ -12,6 +12,9 @@ A multilingual web platform (Arabic, English and Kurmanji Kurdish, with English 
 - **Engine:** `yt-dlp` fetches the video, `FFmpeg` merges video with audio and converts it to MP3.
 - **Downloads:** run as a server-side **job** with progress percentage, speed, ETA and cancel support; the file is then streamed to the browser and deleted from the server.
 
+
+**Public Threads links:** AGIR supports available public videos from `threads.com` and `threads.net`; some posts or formats may fail. Private or protected content is not supported.
+
 ## Run locally
 
 Requires Node.js 20+ and Python 3.10+:
