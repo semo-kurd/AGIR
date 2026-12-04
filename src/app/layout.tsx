@@ -11,10 +11,11 @@ const tajawal = Tajawal({
 });
 
 export const metadata: Metadata = {
-  title: `${BRAND.name} — تحميل الفيديوهات بجودة عالية`,
+  title: "AGIR آغر — تحميل الفيديو والصوت وأدوات ذكية",
   description:
-    "حمّل الفيديوهات العامة من يوتيوب وإنستغرام وفيسبوك وتيك توك، أو استخرج الصوت بصيغة MP3.",
-  applicationName: BRAND.name,
+    "آغر AGIR منصة متعددة اللغات لتحميل الفيديوهات العامة واستخراج الصوت MP3، مع أدوات اختيارية للنصوص والملخصات والترجمة.",
+  applicationName: "AGIR · آغر",
+  robots: { index: true, follow: true },
   manifest: "/manifest.webmanifest",
   icons: { icon: "/brand/agir-flame-icon-192.png", apple: "/brand/agir-flame-icon-192.png" },
   appleWebApp: { capable: true, title: "آغر" },
@@ -34,11 +35,10 @@ export const metadata: Metadata = {
   authors: [{ name: BRAND.owner, url: `https://github.com/${BRAND.handle}` }],
   creator: BRAND.owner,
   publisher: BRAND.owner,
-  metadataBase: new URL("https://nazzil.cloudzyro.app"),
+  metadataBase: new URL("https://agir.cloudzyro.app"),
   openGraph: {
     title: "AGIR — One link. More possibilities.",
     description: "Download public videos, extract audio and explore smart content tools. Available in Kurmanji, Arabic and English.",
-    url: "/",
     siteName: "AGIR · آغر",
     type: "website",
     locale: "en_US",
@@ -65,6 +65,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="ar" dir="rtl" suppressHydrationWarning>
       <body className={tajawal.variable}>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify({"@context":"https://schema.org","@type":"WebSite",name:"AGIR",alternateName:"آغر",url:"https://agir.cloudzyro.app/",description:"A multilingual platform for public video downloads, audio and optional smart content tools.",inLanguage:["ar","en","ku"]}).replace(/</g,"\\u003c")}} />
         {/* يطبّق اللغة المحفوظة قبل الرسم لتفادي وميض الاتجاه */}
         <script
           dangerouslySetInnerHTML={{
