@@ -3,12 +3,22 @@ on:
   schedule:
     - cron: '13,43 * * * *'
   workflow_dispatch:
-permissions: {}
+permissions:
+  contents: read
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 5
     steps:
-      - name: Check site response
+      - name: Get monitor script
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install browser test tools
         run: |
-          curl --fail --silent --show-error --location --connect-timeout 10 --max-time 45 --retry 2 --retry-delay 5 --retry-all-errors --output /dev/null --user-agent 'AGIR-Availability-Monitor/1.0' https://agir.cloudzyro.app/api/health
+          npm install --prefix "$RUNNER_TEMP/agir-monitor" --no-save --ignore-scripts --no-audit --no-fund playwright@1.65.2
+          "$RUNNER_TEMP/agir-monitor/node_modules/.bin/playwright" install chromium
+      - name: Open and check the site
+        env:
+          NODE_PATH: ${{ runner.temp }}/agir-monitor/node_modules
+        run: node .github/scripts/site-monitor.cjs
